@@ -1,552 +1,420 @@
- 
-# 🎬 Cinema Watchlist
+# Cinema Watchlist — Frontend
 
-**A web-based platform for discovering movies, checking showtimes, booking tickets, managing watchlists, and rating watched movies.**
+Cinema Watchlist is a mobile-friendly web application designed to help users manage their movie activities in one place. Users can browse and search for movies, explore movie details and showtimes, book seats, manage personal watchlists, rate movies, and access ticket resale features.
 
----
+This repository contains the frontend source code of the Cinema Watchlist project.
 
-## 📌 1. Project Overview
+## Table of Contents
 
-Cinema Watchlist is a mobile-friendly website designed to help movie lovers manage their movie-watching activities in one place.
-
-Users can browse and search for movies, check cinema showtimes and ticket prices, book seats, save movies to their watchlists, and rate movies after watching them.
-
-The platform also introduces a ticket resale feature that allows users to resell eligible tickets when they can no longer attend a movie. This feature aims to reduce unused tickets and provide a more convenient experience for moviegoers.
-
-This project is developed as part of the **JavaScript Team Project — WEP & SNAC Generation 2027**.
-
----
-
-## 🎯 2. Project Objectives
-
-The main objectives of Cinema Watchlist are:
-
-- Make it easier for users to find movie showtimes and ticket prices.
-- Allow users to discover and search for movies.
-- Help users remember movies they want to watch.
-- Allow users to keep records of movies they have watched.
-- Provide an online movie ticket booking experience.
-- Allow users to rate and review movies.
-- Provide a ticket resale system for eligible tickets.
-- Create a simple and user-friendly website that works on different screen sizes.
+1. [Project Overview](#1-project-overview)
+2. [Key Features](#2-key-features)
+3. [Technology Stack](#3-technology-stack)
+4. [Project Structure](#4-project-structure)
+5. [Architecture and Responsibilities](#5-architecture-and-responsibilities)
+6. [Prerequisites](#6-prerequisites)
+7. [Installation and Setup](#7-installation-and-setup)
+8. [Configuration](#8-configuration)
+9. [Development](#9-development)
+10. [Backend Integration](#10-backend-integration)
+11. [Project Team](#11-project-team)
+12. [Project Status](#12-project-status)
+13. [Related Repository](#13-related-repository)
 
 ---
 
-## ✨ 3. Main Features
+## 1. Project Overview
 
-### 3.1 User Authentication
+**Project Name:** Cinema Watchlist  
+**Application Type:** Mobile-Friendly Website  
+**Project Class:** Class B  
+**Group:** Group 03  
+**Generation:** 2027
 
-- User registration.
-- User login and logout.
-- User profile management.
-- Authentication to protect user-specific features.
+### Purpose
 
-### 3.2 Movie Discovery
+Cinema Watchlist aims to provide users with a centralized platform for managing their movie activities.
 
-- Browse available movies.
-- Search for movies by title.
-- View movie information.
-- View movie details, descriptions, and ratings.
+Instead of using different platforms to find movie information, remember movies, check showtimes, and manage bookings, users can access these features through one website.
 
-### 3.3 Movie Showtimes
+### Main Objectives
 
-- View available cinema showtimes.
-- Check movie schedules.
-- View ticket prices.
-- Select a preferred movie session.
-
-### 3.4 Movie Watchlist
-
-- Add movies to a personal watchlist.
-- View saved movies.
-- Remove movies from the watchlist.
-- Keep track of movies users want to watch.
-
-### 3.5 Movie Booking
-
-- Select a movie and showtime.
-- View available seats.
-- Select preferred seats.
-- Review booking information.
-- Confirm a booking.
-
-### 3.6 Movie Ratings and Reviews
-
-- Rate movies after watching them.
-- Submit comments or reviews.
-- View ratings and reviews from other users.
-- Share opinions about movies.
-
-### 3.7 Ticket Resale
-
-- Allow users to list eligible tickets for resale.
-- Browse available resale tickets.
-- View ticket details.
-- Allow interested users to purchase listed tickets.
-- Manage resale transactions.
-
-### 3.8 Ticket Resale Commission
-
-The proposed business model distributes the resale amount as follows:
-
-- **95%** goes to the ticket seller.
-- **5%** goes to the cinema owner.
-
-Example:
-
-If a ticket is resold for **$12**:
-
-| Recipient | Percentage | Amount |
-|---|---:|---:|
-| Ticket Seller | 95% | $11.40 |
-| Cinema Owner | 5% | $0.60 |
-| **Total** | **100%** | **$12.00** |
-
-This commission model is a proposed concept for the project.
+- Make movie discovery easier and faster.
+- Help users find movie information, showtimes, and ticket prices.
+- Allow users to book cinema seats.
+- Help users organize movies they want to watch.
+- Allow users to rate and review watched movies.
+- Provide a platform for eligible users to resell unused tickets.
 
 ---
 
-## 🛠️ 4. Technologies Used
+## 2. Key Features
 
-### Frontend
+The frontend is designed to support the following features:
 
-- HTML5
-- CSS3
-- JavaScript
-- DOM Manipulation
-- Fetch API
-- Async/Await
+| Feature | Description |
+|---|---|
+| User Authentication | Allow users to create accounts and log in. |
+| Movie Browsing | Display available movies with posters, titles, genres, and durations. |
+| Movie Search | Allow users to search for movies by title. |
+| Movie Details | Display movie information, available showtimes, and ticket prices. |
+| Seat Booking | Allow users to select showtimes and available seats. |
+| Booking Information | Collect customer names and phone numbers and display booking details and confirmation codes. |
+| Personal Watchlist | Allow users to save and view movies they want to watch. |
+| Movie Rating | Allow users to rate watched movies from 1 to 5 stars. |
+| Comments and Reviews | Allow users to write comments and submit movie reviews. |
+| Website Feedback | Provide a form for users to submit website feedback. |
+| Ticket Resale | Allow users to list eligible unused tickets and browse resale tickets. |
 
-### Backend
+### Ticket Resale Commission
 
-- Node.js
-- Express.js
+The proposed resale commission model is:
 
-### Database
+- 95% of the resale amount goes to the original ticket seller.
+- 5% goes to the cinema owner as a commission.
 
-- PostgreSQL
-
-### Development Tools
-
-- Visual Studio Code
-- Postman
-- Git
-- GitHub
-- GitHub Projects
-
-### Future Technologies
-
-- Cloud Hosting
-- Online Payment Gateway
-- Cinema or Ticket Provider API Integration
+**Note:** Real payment processing, ticket verification, and ticket ownership transfers require further integration and partnerships. These should not be considered available unless they have been implemented and tested.
 
 ---
 
-## 📂 5. Project Structure
+## 3. Technology Stack
+
+The frontend uses standard web technologies without requiring a frontend framework.
+
+| Technology | Purpose |
+|---|---|
+| HTML5 | Define the website structure and content. |
+| CSS3 | Handle styling, layouts, and responsive design. |
+| Vanilla JavaScript | Implement frontend functionality and interactions. |
+| DOM Manipulation | Update website content dynamically. |
+| Fetch API | Communicate with the backend API. |
+| Async/Await | Handle asynchronous JavaScript operations. |
+| Git & GitHub | Version control and source code collaboration. |
+| GitHub Projects | Manage tasks and track development progress. |
+
+### Backend Technologies
+
+The frontend is designed to communicate with a separate backend application.
+
+| Technology | Purpose |
+|---|---|
+| Node.js | Backend JavaScript runtime. |
+| Express.js | Backend web framework. |
+| PostgreSQL | Relational database. |
+| Postman | API testing. |
+
+---
+
+## 4. Project Structure
+
+The following is the planned frontend directory structure:
 
 ```text
-cinema-watchlist/
+cinema-watchlist-frontend/
 │
-├── frontend/
-│   │
-│   ├── index.html
-│   │
-│   ├── pages/
-│   │   ├── movies.html
-│   │   ├── movie-details.html
-│   │   ├── watchlist.html
-│   │   ├── booking.html
-│   │   ├── resale-tickets.html
-│   │   ├── ticket-details.html
-│   │   ├── login.html
-│   │   ├── register.html
-│   │   └── profile.html
+├── index.html
+│
+├── pages/
+│   ├── movies.html
+│   ├── movie-details.html
+│   ├── showtimes.html
+│   ├── booking.html
+│   ├── watchlist.html
+│   ├── login.html
+│   ├── register.html
+│   ├── resale.html
+│   └── feedback.html
+│
+├── assets/
 │   │
 │   ├── css/
-│   │   ├── main.css
-│   │   ├── variables.css
-│   │   ├── reset.css
+│   │   ├── style.css
 │   │   ├── components.css
-│   │   ├── layout.css
-│   │   ├── responsive.css
-│   │   │
-│   │   └── pages/
-│   │       ├── movies.css
-│   │       ├── movie-details.css
-│   │       ├── watchlist.css
-│   │       ├── booking.css
-│   │       └── resale.css
+│   │   └── responsive.css
 │   │
 │   ├── js/
-│   │   ├── main.js
-│   │   │
 │   │   ├── config/
 │   │   │   └── api.js
 │   │   │
 │   │   ├── services/
-│   │   │   ├── auth.service.js
-│   │   │   ├── movie.service.js
-│   │   │   ├── watchlist.service.js
-│   │   │   ├── rating.service.js
-│   │   │   ├── booking.service.js
-│   │   │   └── resale.service.js
+│   │   │   ├── auth.js
+│   │   │   ├── movies.js
+│   │   │   ├── watchlist.js
+│   │   │   ├── bookings.js
+│   │   │   └── resale.js
 │   │   │
 │   │   ├── components/
 │   │   │   ├── navbar.js
 │   │   │   ├── footer.js
-│   │   │   ├── movie-card.js
-│   │   │   ├── star-rating.js
-│   │   │   └── modal.js
+│   │   │   └── movie-card.js
 │   │   │
 │   │   ├── pages/
+│   │   │   ├── home.js
 │   │   │   ├── movies.js
 │   │   │   ├── movie-details.js
-│   │   │   ├── watchlist.js
 │   │   │   ├── booking.js
-│   │   │   ├── resale-tickets.js
-│   │   │   └── profile.js
+│   │   │   ├── watchlist.js
+│   │   │   └── resale.js
 │   │   │
-│   │   └── utils/
-│   │       ├── validation.js
-│   │       ├── storage.js
-│   │       └── helpers.js
+│   │   └── main.js
 │   │
-│   └── assets/
-│       ├── images/
-│       │   ├── movies/
-│       │   ├── icons/
-│       │   └── logo/
-│       └── fonts/
-│
-├── backend/
-│   │
-│   ├── src/
-│   │   ├── app.js
-│   │   ├── server.js
-│   │   │
-│   │   ├── config/
-│   │   │   ├── database.js
-│   │   │   └── environment.js
-│   │   │
-│   │   ├── modules/
-│   │   │   ├── auth/
-│   │   │   │   ├── auth.routes.js
-│   │   │   │   ├── auth.controller.js
-│   │   │   │   ├── auth.service.js
-│   │   │   │   └── auth.validation.js
-│   │   │   │
-│   │   │   ├── movies/
-│   │   │   │   ├── movie.routes.js
-│   │   │   │   ├── movie.controller.js
-│   │   │   │   ├── movie.service.js
-│   │   │   │   └── movie.validation.js
-│   │   │   │
-│   │   │   ├── watchlist/
-│   │   │   │   ├── watchlist.routes.js
-│   │   │   │   ├── watchlist.controller.js
-│   │   │   │   └── watchlist.service.js
-│   │   │   │
-│   │   │   ├── ratings/
-│   │   │   │   ├── rating.routes.js
-│   │   │   │   ├── rating.controller.js
-│   │   │   │   └── rating.service.js
-│   │   │   │
-│   │   │   ├── bookings/
-│   │   │   │   ├── booking.routes.js
-│   │   │   │   ├── booking.controller.js
-│   │   │   │   └── booking.service.js
-│   │   │   │
-│   │   │   └── resale/
-│   │   │       ├── resale.routes.js
-│   │   │       ├── resale.controller.js
-│   │   │       └── resale.service.js
-│   │   │
-│   │   ├── middleware/
-│   │   │   ├── auth.middleware.js
-│   │   │   ├── error.middleware.js
-│   │   │   └── not-found.middleware.js
-│   │   │
-│   │   ├── utils/
-│   │   │   ├── async-handler.js
-│   │   │   └── api-error.js
-│   │   │
-│   │   └── routes/
-│   │       └── index.js
-│   │
-│   ├── tests/
-│   │   ├── auth.test.js
-│   │   ├── movies.test.js
-│   │   ├── watchlist.test.js
-│   │   ├── bookings.test.js
-│   │   └── resale.test.js
-│   │
-│   ├── package.json
-│   └── .env.example
-│
-├── database/
-│   ├── migrations/
-│   │   ├── 001_create_users.sql
-│   │   ├── 002_create_movies.sql
-│   │   ├── 003_create_watchlists.sql
-│   │   ├── 004_create_ratings.sql
-│   │   ├── 005_create_showtimes.sql
-│   │   ├── 006_create_bookings.sql
-│   │   ├── 007_create_tickets.sql
-│   │   └── 008_create_resale_transactions.sql
-│   │
-│   └── seeds/
-│       ├── users.sql
-│       ├── movies.sql
-│       └── showtimes.sql
+│   └── images/
+│       ├── movies/
+│       ├── banners/
+│       └── icons/
 │
 ├── .gitignore
-└── README.md
+├── README.md
+└── LICENSE
 ```
 
 ---
 
-## 🚀 6. Installation and Setup
+## 5. Architecture and Responsibilities
 
-Follow these steps to run the project locally.
+The frontend follows a modular structure to separate website content, styling, reusable components, and application logic.
 
-### Prerequisites
+### 5.1 HTML Pages
 
-Make sure you have installed:
+| File | Responsibility |
+|---|---|
+| `index.html` | Main landing page. |
+| `movies.html` | Display available movies. |
+| `movie-details.html` | Display detailed movie information. |
+| `showtimes.html` | Display cinema showtimes and ticket prices. |
+| `booking.html` | Provide the seat selection and booking interface. |
+| `watchlist.html` | Display movies saved by users. |
+| `login.html` | User login page. |
+| `register.html` | User registration page. |
+| `resale.html` | Display available resale tickets. |
+| `feedback.html` | Provide the website feedback form. |
 
-- Node.js
-- npm
-- PostgreSQL
-- Visual Studio Code
-- Git
+### 5.2 CSS Files
+
+| File | Responsibility |
+|---|---|
+| `style.css` | Define global styles and website layouts. |
+| `components.css` | Define reusable component styles. |
+| `responsive.css` | Handle responsive layouts for different screen sizes. |
+
+### 5.3 JavaScript Configuration
+
+| File | Responsibility |
+|---|---|
+| `config/api.js` | Store and manage backend API configuration. |
+
+### 5.4 JavaScript Services
+
+The services directory separates API communication from page-specific functionality.
+
+| File | Responsibility |
+|---|---|
+| `services/auth.js` | Handle authentication-related requests. |
+| `services/movies.js` | Handle movie-related API requests. |
+| `services/watchlist.js` | Handle watchlist-related API requests. |
+| `services/bookings.js` | Handle booking-related API requests. |
+| `services/resale.js` | Handle ticket resale-related API requests. |
+
+### 5.5 Reusable Components
+
+| File | Responsibility |
+|---|---|
+| `components/navbar.js` | Provide shared navigation functionality. |
+| `components/footer.js` | Provide a shared website footer. |
+| `components/movie-card.js` | Provide a reusable movie card component. |
+
+### 5.6 Page-specific JavaScript
+
+| File | Responsibility |
+|---|---|
+| `pages/home.js` | Handle homepage interactions. |
+| `pages/movies.js` | Handle movie listing and search functionality. |
+| `pages/movie-details.js` | Handle movie details page interactions. |
+| `pages/booking.js` | Handle seat selection and booking interactions. |
+| `pages/watchlist.js` | Handle watchlist interactions. |
+| `pages/resale.js` | Handle ticket resale interactions. |
+| `main.js` | Initialize shared frontend functionality. |
+
+### 5.7 Images
+
+| Directory | Responsibility |
+|---|---|
+| `images/movies/` | Store movie poster images. |
+| `images/banners/` | Store website banner images. |
+| `images/icons/` | Store website icons. |
+
+### Architecture Principles
+
+The project follows these principles:
+
+- **Separation of Concerns:** Keep HTML, CSS, and JavaScript responsibilities separate.
+- **Modularity:** Organize JavaScript into independent modules.
+- **Reusability:** Reuse common components across different pages.
+- **Maintainability:** Keep the code organized and easier to update.
+- **Scalability:** Structure the frontend to support additional features in the future.
+
+---
+
+## 6. Prerequisites
+
+Before starting frontend development, make sure the following tools are available:
+
+| Software | Purpose |
+|---|---|
+| Visual Studio Code | Source code editor. |
+| Git | Version control. |
+| Modern Web Browser | Run and test the website. |
+
+**Optional:** Visual Studio Code Live Server extension for local development.
+
+No frontend package installation or framework setup is required for the planned HTML, CSS, and Vanilla JavaScript implementation.
+
+---
+
+## 7. Installation and Setup
 
 ### Step 1: Clone the Repository
 
 ```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
+git clone <https://github.com/Cinema-Watchlist-frontend>
 ```
 
-Navigate to the project folder:
+Replace `<https://github.com/Cinema-Watchlist-frontend>` with the actual GitHub repository URL.
+
+### Step 2: Navigate to the Project Directory
 
 ```bash
-cd cinema-watchlist
+cd cinema-watchlist-frontend
 ```
 
-### Step 2: Backend Setup
-
-Navigate to the backend folder:
+### Step 3: Open the Project in Visual Studio Code
 
 ```bash
-cd backend
+code .
 ```
 
-Install the required dependencies:
+### Step 4: Run the Website
 
-```bash
-npm install
+Open `index.html` directly in your browser.
+
+Alternatively, use the Visual Studio Code Live Server extension to launch the website through a local development server.
+
+---
+
+## 8. Configuration
+
+### API Configuration
+
+The frontend is planned to use the following configuration file:
+
+```text
+assets/js/config/api.js
 ```
 
-Create a `.env` file based on `.env.example` and configure your environment variables.
+This file will contain the backend API base URL and related configuration.
 
-Example:
+**Current configuration status:**
 
-```env
-PORT=5000
-DATABASE_URL=your_postgresql_connection_string
-```
+| Configuration | Status |
+|---|---|
+| Backend API Base URL | Not configured yet. |
+| Environment Variables | Not configured yet. |
+| Backend Connection | Pending backend integration. |
+| API Endpoints | Pending backend API definition. |
 
-### Step 3: Database Setup
-
-1. Open PostgreSQL or pgAdmin.
-2. Create a database for Cinema Watchlist.
-3. Configure the database connection in the backend environment file.
-4. Run the SQL migration files to create the required tables.
-5. Run the seed files to insert sample data when available.
-
-### Step 4: Run the Backend
-
-From the backend folder, run:
-
-```bash
-npm start
-```
-
-The backend will run on the configured port.
-
-### Step 5: Run the Frontend
-
-Open the `frontend` folder in Visual Studio Code.
-
-Run the frontend using a local development server, such as the VS Code Live Server extension.
-
-Open the local frontend URL in your browser.
+Actual configuration values should be added when the backend environment and API contract are ready.
 
 ---
 
-## 🔄 7. How the System Works
+## 9. Development
 
-The general user workflow is:
+### Frontend Development Approach
 
-1. User opens the Cinema Watchlist website.
-2. User registers or logs in.
-3. User browses or searches for movies.
-4. User selects a movie to view its details.
-5. User checks available showtimes and ticket prices.
-6. User saves movies to their watchlist or proceeds to booking.
-7. User selects available seats and confirms the booking.
-8. After watching a movie, the user can submit a rating or review.
-9. If a user cannot attend a movie, they can list an eligible ticket for resale.
+The frontend is developed using:
 
-The backend processes requests from the frontend and communicates with the PostgreSQL database to store and retrieve information.
+- HTML5 for page structure.
+- CSS3 for styling and responsive layouts.
+- Vanilla JavaScript for application functionality.
+- DOM Manipulation for dynamic content updates.
+- Fetch API for backend communication.
+- Async/Await for asynchronous operations.
 
----
+### Development Guidelines
 
-## 💰 8. Business Model
+To maintain code quality and consistency:
 
-Cinema Watchlist proposes a ticket resale commission model.
+1. Keep HTML, CSS, and JavaScript in their designated directories.
+2. Use reusable components for shared website elements.
+3. Keep API communication inside the services directory.
+4. Use meaningful file names and variable names.
+5. Write readable and maintainable code.
+6. Test functionality before committing changes.
+7. Follow the team's GitHub workflow when submitting changes.
 
-When a user successfully resells an eligible ticket:
+### Development Timeline
 
-- The seller receives 95% of the resale amount.
-- The cinema owner receives 5% of the resale amount.
-
-This model is intended to provide value to ticket sellers while creating a potential revenue source for cinema partners.
-
-Actual commission collection and payment distribution would require an agreed payment and ticket-transfer system.
+**Development Phase:** W53
 
 ---
 
-## 🔐 9. Security and Transaction Management
+## 10. Backend Integration
 
-The project aims to consider important security and transaction requirements:
+The frontend is designed to communicate with a separate backend repository.
 
-- Validate user input.
-- Protect user authentication information.
-- Restrict access to user-specific data.
-- Check ticket information before resale.
-- Prevent duplicate or invalid ticket listings.
-- Track booking and resale transaction information.
-- Handle failed or incomplete transactions.
+### Backend Technology
 
-Real ticket verification and secure ownership transfer would require cooperation with cinemas or authorized ticket providers.
+- Node.js
+- Express.js
+- PostgreSQL
 
----
+### Communication Method
 
-## ⚠️ 10. Project Scope and Limitations
+The frontend will use the JavaScript Fetch API with Async/Await to send HTTP requests and receive responses from the backend.
 
-The initial version of Cinema Watchlist is an academic project developed for learning and demonstration purposes.
+### API Testing
 
-### Initial Project Scope
+Postman will be used to test backend API endpoints during development.
 
-- Movie browsing and searching.
-- Movie details.
-- Sample cinema showtimes and ticket prices.
-- User watchlists.
-- Movie ratings and reviews.
-- Seat selection and booking demonstration.
-- Ticket resale demonstration.
+### Integration Status
 
-### Limitations
+The backend API base URL, endpoint definitions, request formats, and response formats have not yet been finalized in the current frontend documentation.
 
-- Initial movie and showtime information may use sample data.
-- Real-time cinema showtime integration is not guaranteed.
-- Real ticket verification requires cinema or ticket-provider cooperation.
-- Actual ticket ownership transfer requires an authorized system.
-- Real payment processing requires a suitable payment gateway.
-- Some transactions may be simulated during the demonstration.
+These details will be documented after the backend API contract is available.
 
 ---
 
-## 📅 11. Development Timeline
+## 11. Project Team
 
-| Week | Development Phase | Main Activities |
+| Name | Role | Responsibilities |
 |---|---|---|
-| W52 | Planning and Research | Project research, requirements, proposal, and UI/UX design |
-| W53 | Development Phase | Frontend and backend development, database setup, and feature implementation |
-| W1 | Integration and Testing | System integration, API testing, bug fixing, final demonstration, and presentation |
+| David Ya | Frontend Developer | Develop the Home, Movie List, Search, Movie Details, Watchlist, Rating, and Ticket Resale pages. Implement responsive layouts. |
+| Chantrea Ny | Team Leader | Manage the GitHub Project Board, organize meetings, conduct API testing, prepare project documents and presentation slides, and test booking and resale transactions. |
+| Somaly Ren | Backend Developer | Develop the Express server, manage the PostgreSQL database, build Movie, Watchlist, and Rating APIs, and develop resale APIs and ticket ownership management. |
+
+All team members contribute to JavaScript development and GitHub collaboration.
 
 ---
 
-## 👥 12. Team Members and Responsibilities
+## 12. Project Status
 
-**Class:** B  
-**Group:** 03  
-**Project:** Cinema Watchlist
+Cinema Watchlist is a team development project.
 
-| Member | Role | Responsibilities |
-|---|---|---|
-| Chantrea Ny | Team Leader & Tester | Manage the project board, organize meetings, coordinate tasks, test APIs and features, prepare documentation and presentation |
-| David Ya | Front-end Developer | Develop website pages, user interfaces, responsive layouts, and frontend functionality |
-| Somaly Ren | Back-end Developer | Develop backend APIs, implement business logic, connect the database, and support backend testing |
+Features and integrations are developed progressively according to the project requirements and development plan.
 
-**Teacher:** Poleak Theng
+The presence of a feature in this README describes the intended project functionality. It does not necessarily mean that the feature has already been implemented or deployed.
 
 ---
 
-## 🤝 13. Team Collaboration
+## 13. Related Repository
 
-The team uses GitHub and GitHub Projects to manage development activities.
-
-### Collaboration Tools
-
-- **GitHub:** Source code management and version control.
-- **GitHub Projects:** Task planning and progress tracking.
-- **Postman:** API testing.
-- **Visual Studio Code:** Code development.
-
-### Team Workflow
-
-1. Divide project tasks among team members.
-2. Create and assign tasks using GitHub Projects.
-3. Develop features according to assigned responsibilities.
-4. Commit and push code to GitHub.
-5. Review and integrate team members' work.
-6. Test the integrated system.
-7. Fix bugs and prepare the final demonstration.
+| Repository | Description |
+|---|---|
+| Cinema Watchlist — Frontend | This repository. |
+| Cinema Watchlist — Backend | `<BACKEND_REPOSITORY_URL>` |
 
 ---
 
-## 🔮 14. Future Improvements
+## License
 
-Possible future improvements include:
+This project is developed for educational purposes as part of the PNC coursework.
 
-- Integrate real-time movie and cinema APIs.
-- Add real online payment gateway integration.
-- Implement real ticket verification.
-- Improve ticket ownership transfer.
-- Add notifications for bookings and showtimes.
-- Improve movie recommendations.
-- Add more cinema partners.
-- Deploy the website to a cloud hosting platform.
-- Improve system security and performance.
-
----
-
-## 🎓 15. Academic Project
-
-Cinema Watchlist is developed as part of the **JavaScript Team Project — WEP & SNAC Generation 2027**.
-
-The project provides an opportunity for team members to practice and apply their knowledge of:
-
-- HTML, CSS, and JavaScript.
-- DOM manipulation and Fetch API.
-- Node.js and Express.js.
-- PostgreSQL database management.
-- REST API development and testing.
-- Git and GitHub collaboration.
-- Project planning and teamwork.
-
----
-
-## 📄 16. License
-
-This project is developed for educational purposes as part of an academic team assignment.
-
----
-
-## 🙏 17. Acknowledgements
-
-We would like to express our appreciation to our teacher, **Poleak Theng**, for guidance and support throughout this project.
-
-We also thank everyone who participated in our survey and provided feedback to help us understand users' needs and improve the Cinema Watchlist concept.
-
-**Thank you for supporting Cinema Watchlist!** 🎬
+See the `LICENSE` file for licensing details, if applicable.
