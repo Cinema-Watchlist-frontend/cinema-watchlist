@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080609">
+  <title>Mythic Cinema</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/cinema-streaming.css">
+  <link rel="stylesheet" href="css/pages/resale.css">
+  <link rel="stylesheet" href="css/pages/discussion.css">
+</head>
+
+<body>
+  <header class="navbar">
+    <a class="brand" href="#/" aria-label="Mythic Cinema home">
+      <span class="brand-mark brand-logo"><img src="assets/images/mythic-cinema-logo.svg"
+          alt="Mythic Cinema logo"></span>
+      <span>Mythic <strong>Cinema</strong></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#/" data-route="/" data-i18n="navHome">Home</a>
+      <a href="#/movies" data-route="/movies" data-i18n="navMovies">Movies</a>
+      <a href="#/new-releases" data-route="/new-releases">New Releases</a>
+      <a href="#/popular" data-route="/popular">Popular</a>
+      <div class="genres-nav">
+        <button type="button" class="genres-trigger" aria-haspopup="true" aria-expanded="false">Genres
+          <span>⌄</span></button>
+        <div class="genres-menu">
+          <a href="#/genres?action">Action</a>
+          <a href="#/genres?adventure">Adventure</a>
+          <a href="#/genres?comedy">Comedy</a>
+          <a href="#/genres?horror">Horror</a>
+          <a href="#/genres?romance">Romance</a>
+        </div>
+      </div>
+      <a href="#/watchlist" data-route="/watchlist" data-i18n="navWatchlist">Watchlist</a>
+      <a href="#/resale" data-route="/resale" data-i18n="navResale">Ticket Resale</a>
+      <div class="mobile-preferences">
+        <button class="theme-toggle" id="themeToggleMobile" type="button" aria-label="Switch theme">☾</button>
+      </div>
+    </nav>
+    <div class="nav-actions">
+      <div class="nav-search">
+        <span aria-hidden="true">⌕</span>
+        <input id="navMovieSearch" type="search" placeholder="Search movies" aria-label="Search movies"
+          data-i18n-placeholder="searchMovies">
+        <div class="nav-search-suggestions hidden" id="navSearchSuggestions"></div>
+      </div>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme"
+        title="Switch theme">☾</button>
+      <button class="button ghost" id="loginButton" data-i18n="login">Log in</button>
+      <button class="button primary" id="registerButton" data-i18n="register">Register</button>
+      <button class="profile-button hidden" id="profileButton" aria-label="Open profile"></button>
+    </div>
+  </header>
+
+  <main id="app" aria-live="polite"></main>
+
+  <footer class="footer">
+    <div class="footer-brand">
+      <a class="brand" href="#/"><span class="brand-mark brand-logo"><img src="assets/images/mythic-cinema-logo.svg"
+            alt="Mythic Cinema logo"></span><span>Mythic <strong>Cinema</strong></span></a>
+      <p id="footerDescription">Discover films, plan a movie night, and explore our fictional cinema concepts in this
+        student project.</p>
+      <p class="footer-disclaimer">Mythic Cinema is a student-developed school project. Some company information,
+        locations, analytics, cinema facilities, and contact details are fictional and provided for demonstration
+        purposes only.</p>
+    </div>
+    <div>
+      <h4>Explore</h4><a href="#/about">Our Story</a><a href="#/about">Our Cinemas</a><a href="#/movies">Movies</a><a
+        href="#/offers">Offers</a><a href="#/popular">Popular Movies</a><a href="#/watchlist">Watchlist</a><a
+        href="#/resale">Ticket Resale</a>
+    </div>
+    <div>
+      <h4>Customer Support</h4><button class="link-button" data-feedback>Contact Us</button><a href="#/showtimes">Browse
+        Showtimes</a><a href="#/terms">Project Terms</a>
+    </div>
+    <div>
+      <h4>Our Locations</h4>
+      <div id="footerBranches"></div>
+      <p><span id="footerPhone">+855 12 345 678</span><br><a id="footerEmail"
+          href="mailto:hello@mythiccinema.example">hello@mythiccinema.example</a><br><span id="footerHours">Daily, 9:00
+          AM–10:00 PM</span></p>
+    </div>
+    <div>
+      <h4>Follow Us</h4>
+      <div class="socials" id="footerSocials"><a href="#" aria-label="Facebook">f</a><a href="#"
+          aria-label="Instagram">ig</a><a href="#" aria-label="Telegram">tg</a><a href="#" aria-label="YouTube">yt</a>
+      </div><a href="#/privacy">Privacy Policy</a><a href="#/terms">Terms and Conditions</a>
+      <p id="footerCopyright">© 2026 Mythic Cinema · School project</p>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <div class="modal" id="modal"><button class="modal-close" id="modalClose" aria-label="Close">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+  <div class="toast-region" id="toastRegion"></div>
+  <script src="js/config/api.js"></script>
+  <script src="js/data/movies.js"></script>
+  <script src="js/data/discussion-seeds.js"></script>
+  <script src="js/data/site-settings.js"></script>
+  <script src="js/data/analytics.js"></script>
+  <script src="js/services/auth.service.js"></script>
+  <script src="js/services/movie.service.js"></script>
+  <script src="js/services/watchlist.service.js"></script>
+  <script src="js/services/rating.service.js"></script>
+  <script src="js/components/movie-discussion.js"></script>
+  <script src="js/services/booking.service.js"></script>
+  <script src="js/services/resale-demo.service.js"></script>
+  <script src="js/utils/helpers.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>
