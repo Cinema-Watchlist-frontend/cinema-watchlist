@@ -1,1 +1,4 @@
-.watchlist-tabs { display: flex; gap: 8px; }
+.watchlist-tabs {
+    display: flex;
+    gap: 8px;
+}
