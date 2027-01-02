@@ -17,6 +17,20 @@ window.ResaleDemoService = (() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
   }
 
+  function notifyAdmin(title, message) {
+    const notifications = JSON.parse(localStorage.getItem("mc_admin_notifications") || "[]");
+    notifications.unshift({
+      id: `NTF-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+      title,
+      message,
+      type: "resale",
+      isRead: false,
+      createdAt: new Date().toISOString()
+    });
+    localStorage.setItem("mc_admin_notifications", JSON.stringify(notifications.slice(0, 100)));
+    if (typeof state !== "undefined") state.adminNotifications = JSON.parse(localStorage.getItem("mc_admin_notifications") || "[]");
+  }
+
   function parseMoneyCents(value) {
     const text = String(value ?? "").trim();
     const match = /^(0|[1-9]\d{0,7})(?:\.(\d{1,2}))?$/.exec(text);
@@ -203,6 +217,21 @@ window.ResaleDemoService = (() => {
     };
     store.listings.push(listing);
     writeStore(store);
+    notifyAdmin("New resale listing", `${listing.sellerName} listed ${ticket.movieTitle} for $${money(priceCents)}.`);
+    return getListing(listing.id, context);
+  }
+
+  function updateListingPrice(user, listingId, price, context) {
+    requireUser(user);
+    const priceCents = parseMoneyCents(price);
+    const store = syncTickets(readStore(), context);
+    const listing = store.listings.find(item => item.id === listingId);
+    if (!listing) throw new Error("Resale listing not found.");
+    if (listing.sellerId !== String(user.id)) throw new Error("You can only edit your own listing.");
+    if (listing.status !== "available") throw new Error("Price can only be changed while the listing is available.");
+    listing.priceCents = priceCents;
+    listing.updatedAt = new Date().toISOString();
+    writeStore(store);
     return getListing(listing.id, context);
   }
 
@@ -263,6 +292,7 @@ window.ResaleDemoService = (() => {
     listing.transactionId = transaction.id;
     store.transactions.push(transaction);
     writeStore(store);
+    notifyAdmin("Resale purchase requested", `${transaction.buyerName} requested ${ticket.movieTitle} for $${transaction.amount}.`);
     return {
       ...ticket,
       ...transaction,
@@ -282,15 +312,16 @@ window.ResaleDemoService = (() => {
     const transaction = store.transactions.find(item => item.id === transactionId);
     if (!transaction) throw new Error("Resale payment request not found.");
     if (transaction.buyerId !== String(user.id)) throw new Error("You can only submit payment for your own request.");
-    if (transaction.status !== "pending_payment") throw new Error("This resale request is not awaiting payment.");
+    if (!["pending_payment", "payment_rejected"].includes(transaction.status)) throw new Error("This resale request is not awaiting payment.");
     const listing = store.listings.find(item => item.id === transaction.listingId);
-    if (!listing || listing.status !== "pending_payment") throw new Error("This resale listing is no longer available.");
+    if (!listing || !["pending_payment", "available"].includes(listing.status)) throw new Error("This resale listing is no longer available.");
     transaction.paymentReceiptKey = receiptImageKey;
     transaction.paymentSubmittedAt = new Date().toISOString();
     transaction.status = "pending_verification";
     listing.status = "pending_verification";
     listing.updatedAt = transaction.paymentSubmittedAt;
     writeStore(store);
+    notifyAdmin("Resale payment receipt submitted", `${transaction.buyerName} uploaded a receipt for ${transaction.amount}.`);
     return transaction;
   }
 
@@ -478,6 +509,7 @@ window.ResaleDemoService = (() => {
     parseMoneyCents,
     rejectBuyerPayment,
     requestPurchase,
-    submitBuyerPayment
+    submitBuyerPayment,
+    updateListingPrice
   };
 })();

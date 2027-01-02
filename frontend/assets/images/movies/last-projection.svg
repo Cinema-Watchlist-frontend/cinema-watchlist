@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" role="img" aria-labelledby="title desc">
+  <title id="title">The Last Projection</title>
+  <desc id="desc">A cinema owner stands outside a beloved neighborhood movie theater at closing time.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#111528"/><stop offset=".56" stop-color="#633441"/><stop offset="1" stop-color="#17101a"/></linearGradient>
+    <linearGradient id="theater" x2="0" y2="1"><stop stop-color="#6e3c45"/><stop offset="1" stop-color="#241722"/></linearGradient>
+    <linearGradient id="marquee" x2="0" y2="1"><stop stop-color="#ffe9a4"/><stop offset="1" stop-color="#d89d4e"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#ffce76" stop-opacity=".7"/><stop offset="1" stop-color="#ffce76" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="400" height="600" fill="url(#sky)"/>
+  <circle cx="202" cy="270" r="190" fill="url(#glow)"/>
+  <path d="M0 327h70v-91h49v91h34v-125h44v125h34v-75h52v75h39v-101h45v101h33v273H0z" fill="#171321"/>
+  <g fill="#e8b56e" opacity=".45"><rect x="17" y="260" width="15" height="24"/><rect x="91" y="256" width="10" height="18"/><rect x="336" y="236" width="15" height="26"/><rect x="365" y="255" width="12" height="18"/></g>
+  <path d="M49 344h302v202H49z" fill="url(#theater)" stroke="#d79e64" stroke-width="3"/>
+  <path d="m34 344 26-46h280l26 46z" fill="#3a202d" stroke="#d79e64" stroke-width="3"/>
+  <path d="M62 351h276v30H62z" fill="#211621" stroke="#edc477" stroke-width="2"/>
+  <text x="200" y="372" fill="#f6d58a" font-family="Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="5" text-anchor="middle">NEIGHBORHOOD CINEMA</text>
+  <path d="M101 396h198v111H101z" fill="#120f19" stroke="#d9ae69" stroke-width="4"/>
+  <path d="M114 407h172v87H114z" fill="#d68e56" fill-opacity=".2"/>
+  <path d="M119 438h162" stroke="#f2c776" stroke-opacity=".5" stroke-width="2"/>
+  <g fill="#f9d987"><circle cx="75" cy="399" r="4"/><circle cx="325" cy="399" r="4"/><circle cx="75" cy="438" r="4"/><circle cx="325" cy="438" r="4"/></g>
+  <path d="M124 507v-43h45v43m62 0v-43h45v43" fill="#100e17" stroke="#c88a55" stroke-width="3"/>
+  <path d="M0 520h400v80H0z" fill="#100e17"/>
+  <path d="M0 543h400" stroke="#d79955" stroke-opacity=".45" stroke-width="3"/>
+  <g transform="translate(45 455)">
+    <circle cx="24" cy="14" r="13" fill="#bd896a"/>
+    <path d="M12 30q12-10 24 0l14 48H-2z" fill="#17131b"/>
+    <path d="M2 44-9 82m43-39 14 39" stroke="#17131b" stroke-width="9"/>
+    <circle cx="24" cy="14" r="18" fill="none" stroke="#e7bf78" stroke-opacity=".8" stroke-width="2"/>
+  </g>
+  <path d="M73 477h64v34H73z" fill="#f0d28d" stroke="#a96d51" stroke-width="2"/>
+  <text x="105" y="491" fill="#512a34" font-family="Arial,sans-serif" font-size="8" font-weight="700" text-anchor="middle">SAVE OUR</text>
+  <text x="105" y="502" fill="#512a34" font-family="Arial,sans-serif" font-size="8" font-weight="700" text-anchor="middle">CINEMA</text>
+  <rect x="0" y="548" width="400" height="52" fill="#0c0b11" fill-opacity=".88"/>
+  <text x="200" y="572" fill="#f8e7c2" font-family="Georgia,serif" font-size="20" letter-spacing="3" text-anchor="middle">THE LAST</text>
+  <text x="200" y="594" fill="#f8e7c2" font-family="Georgia,serif" font-size="20" letter-spacing="3" text-anchor="middle">PROJECTION</text>
+</svg>

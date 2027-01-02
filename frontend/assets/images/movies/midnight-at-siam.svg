@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" role="img" aria-labelledby="title desc">
+  <title id="title">Midnight at Siam</title>
+  <desc id="desc">Passengers share a late-night train ride past Bangkok's illuminated riverside landmarks.</desc>
+  <defs>
+    <linearGradient id="night" x2="0" y2="1"><stop stop-color="#07172d"/><stop offset=".54" stop-color="#17476a"/><stop offset="1" stop-color="#17111f"/></linearGradient>
+    <linearGradient id="train" x2="0" y2="1"><stop stop-color="#f0c779"/><stop offset=".35" stop-color="#d78b5a"/><stop offset="1" stop-color="#513044"/></linearGradient>
+    <linearGradient id="river" x2="0" y2="1"><stop stop-color="#15334b"/><stop offset="1" stop-color="#09111f"/></linearGradient>
+    <radialGradient id="moon"><stop stop-color="#f8e8bd" stop-opacity=".55"/><stop offset="1" stop-color="#f8e8bd" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="400" height="600" fill="url(#night)"/>
+  <circle cx="292" cy="138" r="95" fill="url(#moon)"/><circle cx="292" cy="138" r="27" fill="#f6e1ad"/>
+  <path d="M0 327h400v273H0z" fill="url(#river)"/>
+  <path d="M0 348h400" stroke="#e9b866" stroke-opacity=".28" stroke-width="3"/>
+  <path d="M22 339V230h17v109m-24-1h31m-26-108 7-20 7 20m-7-20v-23m-11 14h22" fill="#151c2c" stroke="#c3a579" stroke-width="3"/>
+  <path d="M65 339V267h54v72m-58 0h62m-46-71v-24l14-17 14 17v24m-14-41v-29" fill="#142238" stroke="#d0a56c" stroke-width="3"/>
+  <path d="M317 338v-86h61v86m-66 0h72m-49-86v-23l15-18 15 18v23m-15-41v-20" fill="#172238" stroke="#d0a56c" stroke-width="3"/>
+  <path d="M135 339v-45l16-17 16 17v45m-39 0h78" fill="#171b2d" stroke="#cf9e68" stroke-width="3"/>
+  <path d="M0 366h400" stroke="#e2aa60" stroke-opacity=".6" stroke-width="5"/>
+  <path d="M0 373h400" stroke="#090c15" stroke-width="10"/>
+  <path d="M34 600 88 391q9-35 44-35h142q35 0 44 35l54 209z" fill="url(#train)" stroke="#f0cc7c" stroke-width="4"/>
+  <path d="M101 389q5-20 28-20h142q23 0 28 20l9 37H92z" fill="#162337" stroke="#f2cf83" stroke-width="3"/>
+  <g fill="#f4d28e"><circle cx="116" cy="392" r="5"/><circle cx="158" cy="392" r="5"/><circle cx="200" cy="392" r="5"/><circle cx="242" cy="392" r="5"/><circle cx="284" cy="392" r="5"/></g>
+  <g fill="#141827"><circle cx="139" cy="401" r="7"/><path d="M128 420q2-13 11-13t11 13z"/><circle cx="195" cy="401" r="7"/><path d="M184 420q2-13 11-13t11 13z"/><circle cx="260" cy="401" r="7"/><path d="M249 420q2-13 11-13t11 13z"/></g>
+  <path d="M83 446h234m-253 49h272" stroke="#f6d894" stroke-opacity=".48" stroke-width="3"/>
+  <circle cx="66" cy="537" r="8" fill="#fff0b7"/><circle cx="334" cy="537" r="8" fill="#fff0b7"/>
+  <path d="M0 557h400v43H0z" fill="#09101b" fill-opacity=".9"/>
+  <text x="200" y="580" fill="#fff0d0" font-family="Georgia,serif" font-size="21" letter-spacing="4" text-anchor="middle">MIDNIGHT AT SIAM</text>
+</svg>

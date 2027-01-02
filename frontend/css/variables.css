@@ -3,8 +3,9 @@
   --bg-soft: #400E16;
   --card: #260B10;
   --card-hover: #321017;
-  --line: rgba(232,224,224,.12);
+  --line: rgba(232, 224, 224, .12);
   --gold: #C9182B;
+  --gold-soft: #A91222;
   --accent: #C9182B;
   --accent-hover: #400E16;
   --text: #E8E0E0;
@@ -13,21 +14,22 @@
   --danger: #ef5b6a;
   --amber: #d99a45;
   --radius: 16px;
-  --nav: rgba(16,13,14,.94);
-  --shadow: 0 18px 50px rgba(0,0,0,.38);
+  --nav: rgba(16, 13, 14, .94);
+  --shadow: 0 18px 50px rgba(0, 0, 0, .38);
 }
 
 :root[data-theme="light"] {
-  --bg: #f5f1ed;
-  --bg-soft: #eee7e3;
-  --card: #ffffff;
-  --card-hover: #fffafa;
-  --line: rgba(38,11,16,.12);
+  --bg: #eee9e6;
+  --bg-soft: #e8e1dd;
+  --card: #f8f5f2;
+  --card-hover: #f3eeea;
+  --line: rgba(38, 11, 16, .14);
   --gold: #C9182B;
+  --gold-soft: #A91222;
   --accent: #C9182B;
-  --accent-hover: #A91222;
+  --accent-hover: #400E16;
   --text: #100D0E;
   --muted: #777176;
-  --nav: rgba(255,255,255,.96);
-  --shadow: 0 18px 50px rgba(38,11,16,.12);
+  --nav: rgba(245, 241, 238, .97);
+  --shadow: 0 18px 50px rgba(38, 11, 16, .12);
 }

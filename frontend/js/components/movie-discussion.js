@@ -30,7 +30,7 @@ window.MovieDiscussion = {
       ];
       if (age < 60 * 1000) return tr("justNow");
       const [unit, size] = units.reduce((chosen, candidate) => age >= candidate[1] ? candidate : chosen, units[0]);
-      return new Intl.RelativeTimeFormat(language === "km" ? "km" : language === "zh" ? "zh-CN" : "en", { numeric: "auto" })
+      return new Intl.RelativeTimeFormat(language === "km" ? "km" : "en", { numeric: "auto" })
         .format(-Math.floor(age / size), unit);
     };
     const orderedComments = () => [...comments].sort((a, b) => {
@@ -266,6 +266,7 @@ window.MovieDiscussion = {
           const updated = await request(`/api/movies/${movieId}/discussions/${encodeURIComponent(id)}/like`, { method: "POST" });
           updateItem(id, updated);
           render();
+
         } catch (error) {
           button.disabled = false;
           notify(error.message || tr("failedToLoadComments"), "error");

@@ -67,6 +67,10 @@ test("resale requests require buyer proof and seller payout before transferring 
 
   const request = resale.requestPurchase(buyer, listing.id, data);
   assert.equal(request.status, "pending_payment");
+  const purchaseAlert = JSON.parse(storage.get("mc_admin_notifications"))[0];
+  assert.equal(purchaseAlert.title, "Resale purchase requested");
+  assert.equal(purchaseAlert.type, "resale");
+  assert.equal(purchaseAlert.isRead, false);
   assert.equal(resale.getEligibleTickets(seller, data).length, 0);
   assert.equal(resale.getEligibleTickets(buyer, data).length, 0);
   assert.equal(resale.getListings({}, data).length, 0);

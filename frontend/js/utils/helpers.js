@@ -77,7 +77,7 @@
     const formattedTime = formatShowtimeTime(time);
     if (!parts || !formattedTime) return null;
 
-    const locales = { en: "en-US", km: "km-KH", zh: "zh-CN" };
+    const locales = { en: "en-US", km: "km-KH" };
     const locale = locales[language] || "en-US";
     const calendarDate = new Date(0);
     calendarDate.setUTCHours(12, 0, 0, 0);
@@ -102,6 +102,9 @@
     formatShowtimeDateTime
   };
 
-  if (root) root.Helpers = Object.assign(root.Helpers || {}, helpers);
+  if (root) {
+    root.Helpers = Object.assign(root.Helpers || {}, helpers);
+    root.escapeHtml = helpers.escapeHtml;
+  }
   if (typeof module !== "undefined" && module.exports) module.exports = helpers;
 })(typeof window !== "undefined" ? window : null);

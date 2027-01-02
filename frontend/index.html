@@ -6,15 +6,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080609">
   <title>Mythic Cinema</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/mythic-cinema-logo.svg">
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/reset.css">
   <link rel="stylesheet" href="css/main.css">
-  <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/cinema-streaming.css">
   <link rel="stylesheet" href="css/pages/resale.css">
   <link rel="stylesheet" href="css/pages/discussion.css">
+  <link rel="stylesheet" href="css/pages/auth.css">
 </head>
 
 <body>
@@ -29,7 +30,6 @@
       <a href="#/" data-route="/" data-i18n="navHome">Home</a>
       <a href="#/movies" data-route="/movies" data-i18n="navMovies">Movies</a>
       <a href="#/new-releases" data-route="/new-releases">New Releases</a>
-      <a href="#/popular" data-route="/popular">Popular</a>
       <div class="genres-nav">
         <button type="button" class="genres-trigger" aria-haspopup="true" aria-expanded="false">Genres
           <span>⌄</span></button>
@@ -47,13 +47,13 @@
         <button class="theme-toggle" id="themeToggleMobile" type="button" aria-label="Switch theme">☾</button>
       </div>
     </nav>
+    <div class="nav-search">
+      <span aria-hidden="true">⌕</span>
+      <input id="navMovieSearch" type="search" placeholder="Search movies" aria-label="Search movies"
+        data-i18n-placeholder="searchMovies">
+      <div class="nav-search-suggestions hidden" id="navSearchSuggestions"></div>
+    </div>
     <div class="nav-actions">
-      <div class="nav-search">
-        <span aria-hidden="true">⌕</span>
-        <input id="navMovieSearch" type="search" placeholder="Search movies" aria-label="Search movies"
-          data-i18n-placeholder="searchMovies">
-        <div class="nav-search-suggestions hidden" id="navSearchSuggestions"></div>
-      </div>
       <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme"
         title="Switch theme">☾</button>
       <button class="button ghost" id="loginButton" data-i18n="login">Log in</button>
@@ -110,16 +110,22 @@
   <script src="js/data/discussion-seeds.js"></script>
   <script src="js/data/site-settings.js"></script>
   <script src="js/data/analytics.js"></script>
-  <script src="js/services/auth.service.js"></script>
-  <script src="js/services/movie.service.js"></script>
-  <script src="js/services/watchlist.service.js"></script>
-  <script src="js/services/rating.service.js"></script>
   <script src="js/components/movie-discussion.js"></script>
-  <script src="js/services/booking.service.js"></script>
   <script src="js/services/resale-demo.service.js"></script>
   <script src="js/utils/helpers.js"></script>
   <script src="js/utils/qr-code.js"></script>
   <script src="js/utils/payment-qr.js"></script>
+  <script src="js/services/api.service.js"></script>
+  <script src="js/pages/auth.js"></script>
+  <script src="js/pages/movies.js"></script>
+  <script src="js/pages/movie-details.js"></script>
+  <script src="js/pages/booking.js"></script>
+  <script src="js/pages/watchlist.js"></script>
+  <script src="js/pages/profile.js"></script>
+  <script src="js/pages/admin.js"></script>
+  <script src="js/pages/resale.js"></script>
+  <script src="js/pages/tickets.js"></script>
+  <script src="js/pages/information.js"></script>
   <script src="js/main.js"></script>
 </body>
 

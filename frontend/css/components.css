@@ -1,2 +1,5 @@
-.button, .card-save, .choice, .tab { transition: .2s ease; }
-.movie-card { min-width: 0; }
+.card-save,
+.choice,
+.tab {
+    transition: .2s ease;
+}
