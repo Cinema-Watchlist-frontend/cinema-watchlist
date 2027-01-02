@@ -14,10 +14,13 @@ async function watchlistRoute() {
     document.getElementById("watchGrid").innerHTML = entries.length ? entries.map(item => {
       const movie = state.movies.find(entry => entry.id === item.movieId);
       if (!movie) return "";
-      return `<article class="movie-card"><a class="poster-wrap" href="#/movie/${movie.id}"><img src="${movie.poster}" alt="${escapeHtml(movie.title)} official poster" onerror="this.onerror=null;this.src='assets/images/movies/movie-placeholder.svg'"><span class="card-rating">${item.rating ? `★ ${item.rating}` : "Not rated"}</span></a><button class="card-save saved" data-save="${movie.id}" aria-label="Remove">✓</button><h3><a href="#/movie/${movie.id}">${escapeHtml(movie.title)}</a></h3><p>${tab === "watched" ? `<button class="link-button" style="color:var(--gold)" data-rate="${movie.id}">Rate movie</button>` : `<button class="link-button" style="color:var(--gold)" data-mark-watched="${movie.id}">Mark as watched</button>`}</p></article>`;
+      return `<article class="movie-card"><a class="poster-wrap" href="#/movie/${movie.id}"><img src="${movie.poster}" alt="${escapeHtml(movie.title)} official poster" onerror="this.onerror=null;this.src='assets/images/movies/movie-placeholder.svg'"><span class="card-rating">${item.rating ? `★ ${item.rating}` : "Not rated"}</span></a><button class="card-save saved" data-save="${movie.id}" aria-label="Remove">✓</button><h3><a href="#/movie/${movie.id}">${escapeHtml(movie.title)}</a></h3><p>${tab === "want" ? `<button class="link-button" style="color:var(--gold)" data-mark-watched="${movie.id}">Mark as watched</button> · ` : ""}<button class="link-button" style="color:var(--gold)" data-rate="${movie.id}">${item.rating ? "Update rating" : "Rate movie"}</button></p></article>`;
     }).join("") : `<div class="empty-state" style="grid-column:1/-1"><div class="empty-icon">☆</div><h3>${tab === "want" ? "Your want-to-watch list is empty" : "No watched movies yet"}</h3><p><a class="button primary" href="#/movies">Discover movies</a></p></div>`;
     bindSaveButtons();
-    document.querySelectorAll("[data-rate]").forEach(button => button.addEventListener("click", () => openRate(button.dataset.rate)));
+    document.querySelectorAll("[data-rate]").forEach(button => button.addEventListener("click", () => {
+      const item = state.watchlist.find(entry => Number(entry.movieId) === Number(button.dataset.rate));
+      openRate(button.dataset.rate, item?.rating || 0);
+    }));
     document.querySelectorAll("[data-mark-watched]").forEach(button => button.addEventListener("click", async () => {
       try {
         await api("/api/watchlist", { method: "POST", body: JSON.stringify({ movieId: Number(button.dataset.markWatched), category: "watched" }) });
@@ -30,17 +33,27 @@ async function watchlistRoute() {
       }
     }));
   }
-  async function openRate(movieId) {
-    openModal(`<h2>Rate this movie</h2><div class="form-grid" style="grid-template-columns:repeat(5,1fr)" id="starPicker">${[1,2,3,4,5].map(star => `<button class="choice" data-star="${star}" style="text-align:center">★<span>${star}</span></button>`).join("")}</div><button class="button primary full" style="margin-top:16px" id="saveRating" disabled>Save rating</button>`);
-    let rating = 0;
+  async function openRate(movieId, currentRating = 0) {
+    openModal(`<h2>Rate this movie</h2><div class="form-grid" style="grid-template-columns:repeat(5,1fr)" id="starPicker">${[1,2,3,4,5].map(star => `<button class="choice ${star <= currentRating ? "active" : ""}" data-star="${star}" style="text-align:center">★<span>${star}</span></button>`).join("")}</div><button class="button primary full" style="margin-top:16px" id="saveRating" ${currentRating ? "" : "disabled"}>Save rating</button>`);
+    let rating = Number(currentRating);
     document.querySelectorAll("[data-star]").forEach(button => button.addEventListener("click", () => {
       rating = Number(button.dataset.star);
       document.querySelectorAll("[data-star]").forEach((item, index) => item.classList.toggle("active", index < rating));
       document.getElementById("saveRating").disabled = false;
     }));
-    document.getElementById("saveRating").addEventListener("click", async () => {
-      await api(`/api/watchlist/${movieId}/rating`, { method: "PUT", body: JSON.stringify({ rating }) });
-      await loadPersonalData(); closeModal(); toast("Rating saved"); render();
+    document.getElementById("saveRating").addEventListener("click", async event => {
+      const saveButton = event.currentTarget;
+      saveButton.disabled = true;
+      try {
+        await api(`/api/watchlist/${movieId}/rating`, { method: "PUT", body: JSON.stringify({ rating }) });
+        await loadPersonalData();
+        closeModal();
+        toast("Rating saved");
+        render();
+      } catch (error) {
+        toast(error.message, "error");
+        saveButton.disabled = false;
+      }
     });
   }
   document.querySelectorAll("[data-tab]").forEach(button => button.addEventListener("click", () => {

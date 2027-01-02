@@ -327,7 +327,15 @@ async function api(path, options = {}) {
     }
     if (path === "/api/watchlist" && method === "GET") {
       const data = await send(path);
-      return (data.items || data.watchlist || data || []).map(item => ({ ...item, movieId: item.movie_id, category: "want", movie: movie(item.movies) }));
+      const ratingsData = await send("/api/ratings/mine");
+      const ratingsByMovie = new Map((ratingsData.ratings || []).map(item => [Number(item.movie_id), Number(item.rating)]));
+      return (data.items || data.watchlist || data || []).map(item => ({
+        ...item,
+        movieId: item.movie_id,
+        category: "want",
+        rating: ratingsByMovie.get(Number(item.movie_id)) || 0,
+        movie: movie(item.movies)
+      }));
     }
     if (path === "/api/watchlist" && method === "POST") {
       await send(`/api/watchlist/${body.movieId}`, {});
@@ -390,7 +398,10 @@ async function api(path, options = {}) {
     }
     const ratingMatch = path.match(/^\/api\/watchlist\/(\d+)\/rating$/);
     if (ratingMatch && method === "PUT") {
-      return send(`/api/movies/${ratingMatch[1]}/ratings`, { rating: Number(body.rating) }, "PUT");
+      const movieId = Number(ratingMatch[1]);
+      const ratingsData = await send("/api/ratings/mine");
+      const hasRating = (ratingsData.ratings || []).some(item => Number(item.movie_id) === movieId);
+      return send(`/api/movies/${movieId}/ratings`, { rating: Number(body.rating) }, hasRating ? "PUT" : "POST");
     }
     const legacyBookingMatch = path.match(/^\/api\/bookings\/([^/]+)$/);
     if (legacyBookingMatch && method === "DELETE") {
