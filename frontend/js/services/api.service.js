@@ -49,8 +49,10 @@ async function api(path, options = {}) {
         id: String(value.id), ticketId: String(ticket.id), sellerId: String(value.seller_id),
         sellerName: value.users?.full_name || "Cinema-goer",
         movieId: Number(rawMovie.id), movieTitle: rawMovie.title,
+        showtimeId: Number(show.id),
         poster: getMoviePoster(rawMovie.poster_url, rawMovie.title),
         cinemaId: cinema?.id || "MC1", cinemaName: cinema?.name || "Cinema",
+        showtimeId: Number(show.id),
         showDate: show.show_date ? String(show.show_date).slice(0, 10) : "",
         showTime: show.start_time ? new Date(show.start_time).toISOString().slice(11, 16) : "",
         seatLabel: seat.seat_number || "—", originalPrice: Number(show.ticket_price || ticket.bookings?.total_price || 0),
@@ -576,7 +578,11 @@ async function api(path, options = {}) {
   }
   if (/^\/api\/bookings\/availability\/\d+$/.test(path) && method === "GET") {
     const showtimeId = Number(path.split("/").pop());
-    const booked = new Set(["A3","A4","B7","C2","C3","D9","E5","F8","G1","G2","H6","I4","J10"]);
+    const seededShowtimeIds = new Set((window.CinemaDemoData?.showtimes || []).map(show => Number(show.id)));
+    const booked = new Set(seededShowtimeIds.has(showtimeId) ? [
+      "A2","A3","A8","B4","B7","B9","C2","C3","C7","D5","D9","E1","E5","E10",
+      "F8","G1","G2","G6","H6","H9"
+    ] : []);
     state.bookings.forEach(booking => {
       if (booking.showtimeId === showtimeId && !["Payment Rejected", "Booking Expired", "cancelled"].includes(booking.status)) {
         booking.seats.forEach(seat => booked.add(seat));
@@ -588,8 +594,11 @@ async function api(path, options = {}) {
     const movieId = Number(path.split("/").pop());
     const movie = movieId ? state.adminMovies.find(item => Number(item.id) === movieId) : null;
     const movieQrImage = movie?.hasQr ? await demoMovieQrUrl(movie.id) : "";
+    const seededMovieIds = new Set((window.CinemaDemoData?.movies || []).map(item => Number(item.id)));
     return {
       qrImage: movieQrImage || await demoPaymentQrUrl(),
+      qrSource: movieQrImage ? "movie" : "cinema",
+      isSeededMovie: movie ? seededMovieIds.has(Number(movie.id)) : false,
       instructions: "Scan the cinema QR code, then upload a clear payment receipt."
     };
   }

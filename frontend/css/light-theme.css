@@ -1,0 +1,349 @@
+:root[data-theme="light"] {
+  --bg: #f4f1ee;
+  --bg-soft: #e9e4df;
+  --card: #fffdfb;
+  --card-hover: #f7f2ee;
+  --line: rgba(37, 29, 31, .14);
+  --text: #211b1d;
+  --muted: #70676b;
+  --nav: rgba(255,253,251,.96);
+  --shadow: 0 18px 50px rgba(47,32,36,.14);
+}
+
+:root[data-theme="light"] body,
+:root[data-theme="light"] .page,
+:root[data-theme="light"] .resale-page,
+:root[data-theme="light"] .admin-shell,
+:root[data-theme="light"] .admin-main {
+  color: var(--text);
+  background: var(--bg);
+}
+
+:root[data-theme="light"] .navbar,
+:root[data-theme="light"] .footer,
+:root[data-theme="light"] .panel,
+:root[data-theme="light"] .booking-panel,
+:root[data-theme="light"] .ticket-card,
+:root[data-theme="light"] .quick-card,
+:root[data-theme="light"] .cinema-card,
+:root[data-theme="light"] .review,
+:root[data-theme="light"] .modal,
+:root[data-theme="light"] .toast,
+:root[data-theme="light"] .resale-market-card,
+:root[data-theme="light"] .resale-discovery,
+:root[data-theme="light"] .resale-policy,
+:root[data-theme="light"] .resale-seller-grid > .panel,
+:root[data-theme="light"] .admin-panel,
+:root[data-theme="light"] .stat-card,
+:root[data-theme="light"] .admin-notification-menu,
+:root[data-theme="light"] .admin-row-action-menu-panel {
+  background: var(--card);
+  border-color: var(--line);
+  color: var(--text);
+}
+
+:root[data-theme="light"] .page h1,
+:root[data-theme="light"] .page h2,
+:root[data-theme="light"] .page h3,
+:root[data-theme="light"] .page h4,
+:root[data-theme="light"] .panel h1,
+:root[data-theme="light"] .panel h2,
+:root[data-theme="light"] .panel h3,
+:root[data-theme="light"] .panel h4,
+:root[data-theme="light"] .modal h1,
+:root[data-theme="light"] .modal h2,
+:root[data-theme="light"] .modal h3,
+:root[data-theme="light"] .modal h4,
+:root[data-theme="light"] .footer h1,
+:root[data-theme="light"] .footer h2,
+:root[data-theme="light"] .footer h3,
+:root[data-theme="light"] .footer h4,
+:root[data-theme="light"] .admin-shell h1,
+:root[data-theme="light"] .admin-shell h2,
+:root[data-theme="light"] .admin-shell h3,
+:root[data-theme="light"] .admin-shell h4,
+:root[data-theme="light"] .admin-notification-menu strong,
+:root[data-theme="light"] .admin-notification-menu small {
+  color: var(--text);
+}
+
+:root[data-theme="light"] .page strong,
+:root[data-theme="light"] .panel strong,
+:root[data-theme="light"] .modal strong,
+:root[data-theme="light"] .footer strong,
+:root[data-theme="light"] .admin-shell strong,
+:root[data-theme="light"] .page label,
+:root[data-theme="light"] .modal label,
+:root[data-theme="light"] .admin-shell label {
+  color: var(--text);
+}
+
+:root[data-theme="light"] .button.primary strong,
+:root[data-theme="light"] .status-badge strong,
+:root[data-theme="light"] .status-tag strong {
+  color: #fff;
+}
+
+:root[data-theme="light"] .page p,
+:root[data-theme="light"] .panel p,
+:root[data-theme="light"] .modal p,
+:root[data-theme="light"] .footer p,
+:root[data-theme="light"] .admin-shell p,
+:root[data-theme="light"] .admin-notification-menu .admin-notification-message,
+:root[data-theme="light"] .admin-notification-menu .admin-notification-summary {
+  color: var(--muted);
+}
+
+:root[data-theme="light"] .modal .resale-detail-hero-copy h2,
+:root[data-theme="light"] .resale-detail-hero-copy,
+:root[data-theme="light"] .hero h1,
+:root[data-theme="light"] .hero p,
+:root[data-theme="light"] .hero-meta,
+:root[data-theme="light"] .details-info h1,
+:root[data-theme="light"] .details-info p {
+  color: #fff;
+}
+
+:root[data-theme="light"] .nav-links a,
+:root[data-theme="light"] .genres-trigger,
+:root[data-theme="light"] .footer a,
+:root[data-theme="light"] .footer .link-button,
+:root[data-theme="light"] .footer p,
+:root[data-theme="light"] .footer-disclaimer,
+:root[data-theme="light"] .movie-card p,
+:root[data-theme="light"] .movie-card-info span,
+:root[data-theme="light"] .table-subtext,
+:root[data-theme="light"] .muted,
+:root[data-theme="light"] .admin-table th,
+:root[data-theme="light"] .admin-table td,
+:root[data-theme="light"] .admin-nav a,
+:root[data-theme="light"] .stat-card span,
+:root[data-theme="light"] .admin-empty,
+:root[data-theme="light"] .admin-notification-menu .admin-notification-category,
+:root[data-theme="light"] .admin-notification-menu .admin-notification-message {
+  color: var(--muted);
+}
+
+:root[data-theme="light"] .nav-links a.active,
+:root[data-theme="light"] .nav-links a:hover,
+:root[data-theme="light"] .genres-trigger:hover,
+:root[data-theme="light"] .admin-nav a.active,
+:root[data-theme="light"] .admin-nav a:hover,
+:root[data-theme="light"] .movie-card h3,
+:root[data-theme="light"] .movie-card h3 a,
+:root[data-theme="light"] .movie-card-info strong,
+:root[data-theme="light"] .section-heading h2,
+:root[data-theme="light"] .admin-table td strong,
+:root[data-theme="light"] .admin-movie-details-header h2,
+:root[data-theme="light"] .admin-movie-details-grid dd,
+:root[data-theme="light"] .admin-notification-menu strong {
+  color: var(--text);
+}
+
+:root[data-theme="light"] .nav-search,
+:root[data-theme="light"] .nav-search input,
+:root[data-theme="light"] .nav-search-suggestions,
+:root[data-theme="light"] .genres-menu,
+:root[data-theme="light"] .search-field,
+:root[data-theme="light"] .filter-select,
+:root[data-theme="light"] .form-control,
+:root[data-theme="light"] .form-field input,
+:root[data-theme="light"] .form-field select,
+:root[data-theme="light"] textarea,
+:root[data-theme="light"] select,
+:root[data-theme="light"] .discussion-textarea,
+:root[data-theme="light"] .resale-search,
+:root[data-theme="light"] .resale-filter-control .filter-select,
+:root[data-theme="light"] .resale-live-purchase input,
+:root[data-theme="light"] .resale-seller-grid .form-field select,
+:root[data-theme="light"] .admin-password-control input,
+:root[data-theme="light"] .admin-password-control button {
+  background: #fff;
+  border-color: rgba(37,29,31,.18);
+  color: var(--text);
+}
+
+:root[data-theme="light"] input::placeholder,
+:root[data-theme="light"] textarea::placeholder,
+:root[data-theme="light"] .nav-search input::placeholder,
+:root[data-theme="light"] .resale-search input::placeholder {
+  color: #898087;
+  opacity: 1;
+}
+
+:root[data-theme="light"] .form-field label,
+:root[data-theme="light"] .resale-live-purchase label,
+:root[data-theme="light"] .resale-seller-grid .form-field > label,
+:root[data-theme="light"] .auth-form .form-field label,
+:root[data-theme="light"] .modal-admin .form-field label {
+  color: #51484d;
+}
+
+:root[data-theme="light"] .button.ghost,
+:root[data-theme="light"] .button.secondary,
+:root[data-theme="light"] .icon-button,
+:root[data-theme="light"] .modal-close,
+:root[data-theme="light"] .admin-sidebar-toggle,
+:root[data-theme="light"] .admin-row-action-toggle,
+:root[data-theme="light"] .admin-row-action-menu-panel button,
+:root[data-theme="light"] .admin-notification-button {
+  background: #f7f3f0;
+  border-color: rgba(37,29,31,.16);
+  color: var(--text);
+}
+
+:root[data-theme="light"] .button.primary,
+:root[data-theme="light"] .tab.active,
+:root[data-theme="light"] .status-badge,
+:root[data-theme="light"] .profile-button,
+:root[data-theme="light"] .avatar {
+  color: #fff;
+}
+
+:root[data-theme="light"] .button.primary:hover {
+  background: #a80f20;
+  color: #fff;
+}
+
+:root[data-theme="light"] .admin-notification-menu,
+:root[data-theme="light"] .admin-notification-item,
+:root[data-theme="light"] .admin-notification-item:hover,
+:root[data-theme="light"] .admin-notification-item.is-read {
+  background: #fffdfb;
+  color: var(--text);
+}
+
+:root[data-theme="light"] .admin-notification-item:hover {
+  background: #f6f1ee;
+}
+
+:root[data-theme="light"] .admin-notification-item.is-read {
+  opacity: .78;
+}
+
+:root[data-theme="light"] .admin-notification-count {
+  border-color: #fffdfb;
+}
+
+:root[data-theme="light"] .admin-table th,
+:root[data-theme="light"] .admin-table td,
+:root[data-theme="light"] .admin-row-action-menu-panel,
+:root[data-theme="light"] .admin-notification-item {
+  border-color: rgba(37,29,31,.11);
+}
+
+:root[data-theme="light"] .resale-heading h1,
+:root[data-theme="light"] .resale-results-heading h2,
+:root[data-theme="light"] .resale-policy strong,
+:root[data-theme="light"] .resale-market-card-body h2,
+:root[data-theme="light"] .resale-seller-grid h2,
+:root[data-theme="light"] .resale-owned-listing > div:nth-child(2) strong,
+:root[data-theme="light"] .resale-history-list strong,
+:root[data-theme="light"] .resale-live-purchase h2,
+:root[data-theme="light"] .resale-ticket-preview strong,
+:root[data-theme="light"] .resale-detail-heading h2,
+:root[data-theme="light"] .resale-detail-facts strong,
+:root[data-theme="light"] .resale-seat-preview-head h3,
+:root[data-theme="light"] .resale-detail-footer > div > span,
+:root[data-theme="light"] .resale-detail-split strong {
+  color: var(--text);
+}
+
+:root[data-theme="light"] .resale-subtitle,
+:root[data-theme="light"] .resale-market-card-body p,
+:root[data-theme="light"] .resale-seller,
+:root[data-theme="light"] .resale-detail-heading p,
+:root[data-theme="light"] .resale-detail-facts span,
+:root[data-theme="light"] .resale-detail-original,
+:root[data-theme="light"] .resale-detail-split span,
+:root[data-theme="light"] .resale-detail-demo-note,
+:root[data-theme="light"] .resale-detail-footer small,
+:root[data-theme="light"] .resale-seat-preview-head span {
+  color: var(--muted);
+}
+
+:root[data-theme="light"] .resale-detail-content,
+:root[data-theme="light"] .resale-detail-footer,
+:root[data-theme="light"] .resale-detail-price-card,
+:root[data-theme="light"] .resale-seat-preview,
+:root[data-theme="light"] .resale-detail-facts div {
+  background: #fffdfb;
+  border-color: rgba(37,29,31,.12);
+}
+
+:root[data-theme="light"] .resale-detail-price-card {
+  background: #fff7f7;
+}
+
+:root[data-theme="light"] .resale-detail-footer {
+  background: rgba(255,253,251,.96);
+}
+
+:root[data-theme="light"] .resale-detail-price-top strong,
+:root[data-theme="light"] .resale-detail-price-top span,
+:root[data-theme="light"] .resale-detail-kicker,
+:root[data-theme="light"] .resale-detail-seat-chip {
+  color: var(--text);
+}
+
+:root[data-theme="light"] .resale-detail-hero-copy .resale-detail-kicker,
+:root[data-theme="light"] .resale-detail-hero-copy .resale-detail-seat-chip {
+  color: #fff;
+}
+
+:root[data-theme="light"] .resale-detail-original {
+  color: var(--muted);
+}
+
+:root[data-theme="light"] .seat {
+  background: #dde1e6;
+  color: #42484f;
+}
+
+:root[data-theme="light"] .seat.booked {
+  background: #edc5c9;
+  color: #76222b;
+}
+
+:root[data-theme="light"] .seat.selected {
+  background: var(--gold);
+  color: #fff;
+}
+
+:root[data-theme="light"] .legend-dot {
+  background: #dde1e6;
+}
+
+:root[data-theme="light"] .legend-dot.booked {
+  background: #edc5c9;
+}
+
+:root[data-theme="light"] .legend-dot.selected {
+  background: var(--gold);
+}
+
+:root[data-theme="light"] .auth-modal,
+:root[data-theme="light"] .auth-modal .auth-heading h2,
+:root[data-theme="light"] .auth-modal .auth-heading p,
+:root[data-theme="light"] .auth-modal .auth-switch,
+:root[data-theme="light"] .auth-modal .auth-form .form-field input {
+  color: var(--text);
+}
+
+:root[data-theme="light"] .auth-modal .auth-form .form-field input {
+  background: #fff;
+}
+
+:root[data-theme="light"] .modal-backdrop {
+  background: rgba(25,19,21,.55);
+}
+
+@media (max-width: 900px) {
+  :root[data-theme="light"] .nav-links {
+    background: #fffdfb;
+    border-color: var(--line);
+  }
+  :root[data-theme="light"] .menu-toggle span {
+    background: var(--text);
+  }
+}

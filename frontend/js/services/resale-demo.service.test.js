@@ -67,22 +67,22 @@ test("resale requests require buyer proof and seller payout before transferring 
 
   const request = resale.requestPurchase(buyer, listing.id, data);
   assert.equal(request.status, "pending_payment");
-  const purchaseAlert = JSON.parse(storage.get("mc_admin_notifications"))[0];
-  assert.equal(purchaseAlert.title, "Resale purchase requested");
-  assert.equal(purchaseAlert.type, "resale");
-  assert.equal(purchaseAlert.isRead, false);
+  const notificationsAfterRequest = JSON.parse(storage.get("mc_admin_notifications"));
+  assert.equal(notificationsAfterRequest.length, 1);
+  assert.equal(notificationsAfterRequest[0].title, "New resale listing");
   assert.equal(resale.getEligibleTickets(seller, data).length, 0);
   assert.equal(resale.getEligibleTickets(buyer, data).length, 0);
-  assert.equal(resale.getListings({}, data).length, 0);
+  assert.equal(resale.getListings({}, data).length, 1);
+  assert.equal(resale.getAdminTransactions({}, data).length, 0);
   assert.throws(() => resale.completeSellerPayout(request.id, data), /Verify the buyer's payment/);
   assert.throws(() => resale.confirmBuyerPayment(request.id, data), /not awaiting receipt verification/);
-  assert.equal(resale.getAdminTransactions({}, data)[0].payoutQrKey, "payout-qr-key");
 
   resale.submitBuyerPayment(buyer, request.id, "receipt-image-key", data);
   const buyerTransaction = resale.getTransactions(buyer, "buyer", data)[0];
   assert.equal(buyerTransaction.status, "pending_verification");
   assert.equal(buyerTransaction.paymentReceiptKey, undefined);
   assert.equal(buyerTransaction.payoutQrKey, undefined);
+  assert.equal(resale.getAdminTransactions({}, data)[0].payoutQrKey, "payout-qr-key");
   assert.equal(resale.getAdminTransactions({}, data)[0].paymentReceiptKey, "receipt-image-key");
   resale.confirmBuyerPayment(request.id, data);
   assert.equal(resale.getTransactions(seller, "seller", data)[0].status, "pending_seller_payout");

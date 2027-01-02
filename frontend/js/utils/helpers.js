@@ -92,6 +92,42 @@
     return `${formattedDate} · ${formattedTime}`;
   }
 
+  function formatShowtimeDateParts(date, time, language) {
+    const parts = parseShowtime(date, time);
+    const formattedTime = formatShowtimeTime(time);
+    if (!parts || !formattedTime) return null;
+    const locales = { en: "en-US", km: "km-KH" };
+    const locale = locales[language] || "en-US";
+    const calendarDate = new Date(0);
+    calendarDate.setUTCHours(12, 0, 0, 0);
+    calendarDate.setUTCFullYear(parts.year, parts.month - 1, parts.day);
+    const dateParts = new Intl.DateTimeFormat(locale, {
+      weekday: "short",
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+      timeZone: "UTC"
+    }).formatToParts(calendarDate);
+    const value = type => dateParts.find(item => item.type === type)?.value || "";
+    const formattedDate = new Intl.DateTimeFormat(locale, {
+      month: "short",
+      day: "numeric",
+      timeZone: "UTC"
+    }).format(calendarDate);
+    const formattedMonth = new Intl.DateTimeFormat(locale, {
+      month: "short",
+      timeZone: "UTC"
+    }).format(calendarDate);
+    return {
+      weekday: value("weekday"),
+      date: formattedDate,
+      month: formattedMonth,
+      day: value("day"),
+      year: value("year"),
+      time: formattedTime
+    };
+  }
+
   const helpers = {
     escapeHtml: value => String(value).replace(/[&<>"']/g, char => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#039;" }[char])),
     formatShowtimeTime,
@@ -99,7 +135,8 @@
     isUpcomingShowtime,
     getEntryTicketStatus,
     getUpcomingShowtimeDateKeys,
-    formatShowtimeDateTime
+    formatShowtimeDateTime,
+    formatShowtimeDateParts
   };
 
   if (root) {

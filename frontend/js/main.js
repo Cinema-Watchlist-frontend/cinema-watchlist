@@ -105,6 +105,19 @@ function refreshDemoBookings() {
   const saved = localStorage.getItem("cw_bookings");
   const bookings = saved === null ? [] : JSON.parse(saved);
   if (!Array.isArray(bookings)) throw new Error("Saved booking data is invalid.");
+  let changed = false;
+  bookings.forEach(booking => {
+    if (booking.status !== "Pending Payment" || !Array.isArray(booking.seats)) return;
+    const show = state.adminShowtimes.find(item => Number(item.id) === Number(booking.showtimeId));
+    if (!show) return;
+    const priceBreakdown = window.CinemaSiteSettings.calculateTicketPrice(booking.seats, show, state.siteSettings);
+    if (Number(booking.total) !== priceBreakdown.total) {
+      booking.priceBreakdown = priceBreakdown;
+      booking.total = priceBreakdown.total;
+      changed = true;
+    }
+  });
+  if (changed) localStorage.setItem("cw_bookings", JSON.stringify(bookings));
   state.bookings = bookings;
 }
 
@@ -534,8 +547,14 @@ function renderFooter() {
       icon: `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5.5" width="18" height="13" rx="4"/><path d="m10 9 5 3-5 3V9Z" fill="currentColor" stroke="none"/></svg>`
     }
   };
+  const defaultSocialUrls = {
+    facebook: "https://www.facebook.com/",
+    instagram: "https://www.instagram.com/accounts/login/?hl=en",
+    telegram: "https://web.telegram.org/a/",
+    youtube: "https://www.youtube.com/"
+  };
   document.getElementById("footerSocials").innerHTML = Object.entries(socialLinks).map(([key, social]) =>
-    `<a class="social-link" data-social="${key}" href="${escapeHtml(footer.social[key] || "#")}" aria-label="${social.name}" ${footer.social[key] ? 'target="_blank" rel="noopener noreferrer"' : ""}>${social.icon}</a>`
+    `<a class="social-link" data-social="${key}" href="${escapeHtml(footer.social[key] || defaultSocialUrls[key])}" aria-label="${social.name}" target="_blank" rel="noopener noreferrer">${social.icon}</a>`
   ).join("");
 }
 
@@ -585,11 +604,15 @@ function renderShowtimeDateFilters(container, dates, selectedDate, onChange) {
     return;
   }
 
-  container.innerHTML = `<div class="toolbar"><select class="filter-select" aria-label="Showtime date">${dates.map(date => {
-    const label = new Date(`${date}T00:00:00`).toLocaleDateString(state.language, { weekday: "short", month: "short", day: "numeric" });
-    return `<option value="${escapeHtml(date)}" ${date === selectedDate ? "selected" : ""}>${escapeHtml(label)}</option>`;
-  }).join("")}</select></div>`;
-  container.querySelector("select").addEventListener("change", event => onChange(event.target.value));
+  container.innerHTML = `<div class="showtime-date-strip" role="group" aria-label="Showtime date">${dates.filter(date => date !== selectedDate).map(date => {
+    const dateObject = new Date(`${date}T00:00:00`);
+    const weekday = dateObject.toLocaleDateString(state.language, { weekday: "short" });
+    const monthDay = dateObject.toLocaleDateString(state.language, { month: "short", day: "numeric" });
+    return `<button type="button" class="showtime-date-chip" data-showtime-date="${escapeHtml(date)}" aria-pressed="false"><span>${escapeHtml(weekday)}</span><strong>${escapeHtml(monthDay)}</strong></button>`;
+  }).join("")}</div>`;
+  container.querySelectorAll("[data-showtime-date]").forEach(button => {
+    button.addEventListener("click", () => onChange(button.dataset.showtimeDate));
+  });
 }
 
 function toast(message, type = "success") {
@@ -607,6 +630,7 @@ function openModal(html) {
   modal.classList.toggle("modal-wide", html.includes("payment-lightbox-image"));
   modal.classList.toggle("modal-admin", html.includes('id="admin'));
   modal.classList.toggle("modal-auth", html.includes('class="auth-modal"'));
+  modal.classList.toggle("modal-resale-detail", html.includes('class="resale-detail-modal"'));
   modalContent.innerHTML = html;
   modalBackdrop.classList.remove("hidden");
   document.body.classList.add("modal-open");

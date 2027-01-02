@@ -4,19 +4,48 @@ async function profileRoute() {
   let tickets = [];
   if (!window.CinemaAPI.demoMode) tickets = await api("/api/tickets").catch(() => []);
   const myBookings = state.bookings.filter(booking => String(booking.userId) === String(state.user.id) && booking.status !== "cancelled");
-  const demoTickets = myBookings.filter(booking => ["Ticket Issued", "Ticket Used"].includes(booking.status));
+  let soldResaleBookingCodes = new Set();
+  let transferredResaleTickets = [];
+  if (window.CinemaAPI.demoMode && window.ResaleDemoService) {
+    const resaleContext = getDemoResaleContext();
+    const sellerTransactions = window.ResaleDemoService.getTransactions(state.user, "seller", resaleContext)
+      .filter(transaction => transaction.status === "completed");
+    const buyerTransactions = window.ResaleDemoService.getTransactions(state.user, "buyer", resaleContext)
+      .filter(transaction => transaction.status === "completed");
+    soldResaleBookingCodes = new Set(sellerTransactions.flatMap(transaction =>
+      myBookings.filter(booking => transaction.ticketId.startsWith(`${booking.code}-`)).map(booking => booking.code)
+    ));
+    transferredResaleTickets = buyerTransactions.map(transaction => ({
+      code: transaction.ticketId,
+      movieId: transaction.movieId,
+      cinemaId: transaction.cinemaId,
+      date: transaction.showDate,
+      time: transaction.showTime,
+      seats: [transaction.seatLabel],
+      status: "Ticket Issued",
+      customerName: state.user.name
+    }));
+  }
+  const demoTickets = [
+    ...myBookings.filter(booking =>
+      ["Ticket Issued", "Ticket Used"].includes(booking.status) &&
+      !soldResaleBookingCodes.has(booking.code)
+    ),
+    ...transferredResaleTickets
+  ];
+  const visibleMyBookings = myBookings.filter(booking => !soldResaleBookingCodes.has(booking.code));
   const ticketCount = window.CinemaAPI.demoMode ? demoTickets.length : tickets.length;
-  const pendingVerificationCount = myBookings.filter(booking => booking.status === "Pending Verification").length;
+  const pendingVerificationCount = visibleMyBookings.filter(booking => booking.status === "Pending Verification").length;
   const ticketEmptyState = pendingVerificationCount
     ? `<div class="profile-ticket-state" role="status"><span class="profile-ticket-state-icon" aria-hidden="true">◷</span><div class="profile-ticket-state-copy"><h4>Payment verification in progress</h4><p>Your receipt is awaiting admin review. Your ticket will appear here after payment is approved.</p></div><span class="status-tag pending-tag">Pending review</span></div>`
     : `<div class="profile-ticket-state"><span class="profile-ticket-state-icon" aria-hidden="true">▣</span><div class="profile-ticket-state-copy"><h4>No verified tickets yet</h4><p>Your ticket will appear here after an administrator confirms your payment.</p></div><a class="button ghost" href="#/showtimes">Browse showtimes</a></div>`;
   app.innerHTML = `<div class="page">
     <div class="section-heading"><div><div class="eyebrow">Account</div><h2 style="font-size:32px;margin-top:8px">My profile</h2></div></div>
     <div class="profile-grid">
-      <aside class="panel profile-card"><div class="avatar">${escapeHtml(state.user.name.charAt(0).toUpperCase())}</div><h3>${escapeHtml(state.user.name)}</h3><p style="color:var(--muted);font-size:13px">${escapeHtml(state.user.email)}</p><span style="display:inline-block;padding:5px 9px;border-radius:20px;background:${state.user.role === "admin" ? "var(--gold)" : "var(--card)"};color:${state.user.role === "admin" ? "#111" : "var(--muted)"};font-size:11px;font-weight:800">${state.user.role === "admin" ? "ADMIN" : "USER"}</span><div class="profile-stats"><div><strong>${state.watchlist.length}</strong><span>Saved</span></div><div><strong>${myBookings.length}</strong><span>Bookings</span></div><div><strong>${ticketCount}</strong><span>Tickets</span></div></div>${state.user.role === "admin" ? '<a class="button primary full" style="margin-top:16px" href="#/admin">Open Admin Dashboard</a>' : ""}<button class="button ghost full" style="margin-top:16px" id="logoutButton">Log out</button></aside>
+      <aside class="panel profile-card"><div class="avatar">${escapeHtml(state.user.name.charAt(0).toUpperCase())}</div><h3>${escapeHtml(state.user.name)}</h3><p style="color:var(--muted);font-size:13px">${escapeHtml(state.user.email)}</p><span style="display:inline-block;padding:5px 9px;border-radius:20px;background:${state.user.role === "admin" ? "var(--gold)" : "var(--card)"};color:${state.user.role === "admin" ? "#111" : "var(--muted)"};font-size:11px;font-weight:800">${state.user.role === "admin" ? "ADMIN" : "USER"}</span><div class="profile-stats"><div><strong>${state.watchlist.length}</strong><span>Saved</span></div><div><strong>${visibleMyBookings.length}</strong><span>Bookings</span></div><div><strong>${ticketCount}</strong><span>Tickets</span></div></div>${state.user.role === "admin" ? '<a class="button primary full" style="margin-top:16px" href="#/admin">Open Admin Dashboard</a>' : ""}<button class="button ghost full" style="margin-top:16px" id="logoutButton">Log out</button></aside>
       <section class="panel">
         <h3>My bookings</h3>
-        ${myBookings.length ? myBookings.map(booking => {
+        ${visibleMyBookings.length ? visibleMyBookings.map(booking => {
           const movie = state.movies.find(item => Number(item.id) === Number(booking.movieId));
           const displayStatus = bookingDisplayStatus(booking);
           const statusClass = ["Payment Rejected", "Booking Expired", "Ticket Expired"].includes(displayStatus) ? "danger-tag" : ["Ticket Issued","Payment Confirmed","Ticket Used"].includes(displayStatus) ? "success-tag" : "pending-tag";

@@ -90,6 +90,7 @@ window.ResaleDemoService = (() => {
           poster: movie?.poster || "",
           cinemaId: String(booking.cinemaId),
           cinemaName: cinema?.name || "",
+          showtimeId: Number(booking.showtimeId),
           showDate: booking.date,
           showTime: booking.time,
           seatLabel: String(seat),
@@ -102,6 +103,14 @@ window.ResaleDemoService = (() => {
     });
     store.listings.forEach(listing => {
       const ticket = store.tickets.find(item => item.id === listing.ticketId);
+      const transaction = store.transactions.find(item => item.id === listing.transactionId);
+      if (listing.status === "pending_payment" &&
+        (!transaction || transaction.status === "pending_payment")) {
+        listing.status = "available";
+        listing.updatedAt = new Date().toISOString();
+        delete listing.buyerId;
+        delete listing.transactionId;
+      }
       if (listing.status === "available" &&
         (!listing.payoutQrKey || !ticket || ticket.status !== "Ticket Issued" || !isUpcoming(ticket))) {
         listing.status = "cancelled";
@@ -286,13 +295,9 @@ window.ResaleDemoService = (() => {
       createdAt: new Date().toISOString(),
       status: "pending_payment"
     };
-    listing.buyerId = String(user.id);
-    listing.status = "pending_payment";
     listing.updatedAt = transaction.createdAt;
-    listing.transactionId = transaction.id;
     store.transactions.push(transaction);
     writeStore(store);
-    notifyAdmin("Resale purchase requested", `${transaction.buyerName} requested ${ticket.movieTitle} for $${transaction.amount}.`);
     return {
       ...ticket,
       ...transaction,
@@ -319,6 +324,8 @@ window.ResaleDemoService = (() => {
     transaction.paymentSubmittedAt = new Date().toISOString();
     transaction.status = "pending_verification";
     listing.status = "pending_verification";
+    listing.buyerId = String(user.id);
+    listing.transactionId = transaction.id;
     listing.updatedAt = transaction.paymentSubmittedAt;
     writeStore(store);
     notifyAdmin("Resale payment receipt submitted", `${transaction.buyerName} uploaded a receipt for ${transaction.amount}.`);
@@ -462,7 +469,7 @@ window.ResaleDemoService = (() => {
         buyerEmail: buyer?.email || "",
         payoutQrKey: listing?.payoutQrKey || ""
       };
-    }).filter(transaction => transaction &&
+    }).filter(transaction => transaction && transaction.status !== "pending_payment" &&
       (!filters.cinemaId || transaction.cinemaId === String(filters.cinemaId)) &&
       (!search || `${transaction.id} ${transaction.movieTitle} ${transaction.cinemaName} ${transaction.sellerName} ${transaction.buyerName} ${transaction.sellerEmail} ${transaction.buyerEmail}`.toLowerCase().includes(search)));
   }

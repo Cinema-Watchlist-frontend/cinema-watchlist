@@ -121,14 +121,19 @@ function setupAdminNotifications() {
     try {
       if (markAll) await api("/api/admin/notifications/read-all", { method: "PATCH" });
       else await api(`/api/admin/notifications/${encodeURIComponent(itemButton.dataset.notificationId)}/read`, { method: "PATCH" });
-      await refresh();
-      if (destination) {
-        menu.classList.add("hidden");
-        toggle.setAttribute("aria-expanded", "false");
-        location.hash = `#/admin/${destination}`;
-      }
     } catch (error) {
       toast(error.message, "error");
+    }
+    await refresh();
+    if (destination) {
+      menu.classList.add("hidden");
+      toggle.setAttribute("aria-expanded", "false");
+      const targetHash = `#/admin/${destination}`;
+      if (window.location.hash === targetHash) {
+        await route();
+      } else {
+        window.location.hash = targetHash;
+      }
     }
   });
   refresh();
@@ -152,18 +157,32 @@ function renderAdminNotifications(notifications, unreadCount) {
   list.innerHTML = notifications.length ? notifications.map(item => {
     const date = item.createdAt ? new Date(item.createdAt).toLocaleString() : "";
     const isResale = item.type === "resale";
+    const target = getAdminNotificationTarget(item);
     const category = isResale ? "Ticket resale" : item.type === "booking" ? "Booking" : "Account";
     const icon = isResale
       ? `<svg viewBox="0 0 24 24"><path d="M4 8h14l-3-3M20 16H6l3 3M18 8l2-2M6 16l-2 2"/></svg>`
       : item.type === "booking"
         ? `<svg viewBox="0 0 24 24"><path d="M4 7h16v4a2 2 0 0 0 0 4v2H4v-2a2 2 0 0 0 0-4V7Z"/><path d="M9 7v10m6-10v2m0 3v2"/></svg>`
         : `<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>`;
-    return `<button type="button" class="admin-notification-item ${item.isRead ? "is-read" : "is-unread"}" data-notification-id="${escapeHtml(item.id)}" data-notification-type="${escapeHtml(item.type || "account")}" ${isResale ? `data-notification-target="resale"` : ""} ${item.isRead ? "disabled" : ""}>
+    return `<button type="button" class="admin-notification-item ${item.isRead ? "is-read" : "is-unread"}" data-notification-id="${escapeHtml(item.id)}" data-notification-type="${escapeHtml(item.type || "account")}" ${target ? `data-notification-target="${target}"` : ""}>
       <span class="admin-notification-item-icon" aria-hidden="true">${icon}</span>
       <span class="admin-notification-copy"><strong>${escapeHtml(item.title)}</strong><span class="admin-notification-category">${category}</span><span class="admin-notification-message">${escapeHtml(item.message)}</span><small>${escapeHtml(date)}</small></span>
       ${item.isRead ? "" : `<i aria-label="Unread"></i>`}
     </button>`;
   }).join("") : `<p class="admin-notification-empty">No notifications yet. New resale activity, bookings, and account updates will appear here.</p>`;
+}
+
+function getAdminNotificationTarget(item) {
+  const type = String(item?.type || "").toLowerCase();
+  const text = `${item?.title || ""} ${item?.message || ""}`.toLowerCase();
+  if (type === "resale" || /resale|receipt submitted|seller payout/.test(text)) return "resale";
+  if (type === "booking" || /booking|ticket issued|ticket used/.test(text)) return "bookings";
+  if (type === "payment" || /payment|receipt|verified payment|rejected payment/.test(text)) return "payments";
+  if (/showtime/.test(text)) return "showtimes";
+  if (/movie|added movie|updated movie|deleted movie/.test(text)) return "movies";
+  if (/review|comment/.test(text)) return "reviews";
+  if (/customer signed|customer registered|account|user|login/.test(text)) return "users";
+  return "dashboard";
 }
 
 function renderDashboardResaleAlert(notifications, error = "") {
@@ -520,7 +539,7 @@ async function renderAdminContent(section) {
 
       const renderPurchaseRequests = () => {
         const requests = transactions.filter(transaction =>
-          ["pending_payment", "pending_verification", "pending_seller_payout"].includes(transaction.status)
+          ["pending_verification", "pending_seller_payout"].includes(transaction.status)
         );
         const container = document.getElementById("adminResaleRequests");
         container.innerHTML = requests.length ? requests.map(transaction => {
@@ -538,7 +557,7 @@ async function renderAdminContent(section) {
             ? `<div class="table-actions"><button class="button danger" data-reject-resale-payment="${escapeHtml(transaction.id)}">Reject receipt</button><button class="button primary" data-confirm-resale-payment="${escapeHtml(transaction.id)}">Verify buyer payment</button></div>`
             : transaction.status === "pending_seller_payout"
               ? `<div class="table-actions"><button class="button primary" data-confirm-resale-payout="${escapeHtml(transaction.id)}">Confirm seller paid & transfer ticket</button></div>`
-              : `<p class="table-subtext">Waiting for the buyer to upload a payment receipt. The ticket has not transferred.</p>`;
+              : `<p class="table-subtext">The ticket has not transferred. This request is not ready for admin approval.</p>`;
           return `<article class="resale-admin-request">
             <header><div><span class="status-tag">${escapeHtml(resaleText(transaction.status))}</span><h3>${escapeHtml(transaction.movieTitle)}</h3></div><strong>$${Number(transaction.amount).toFixed(2)}</strong></header>
             <div class="resale-admin-request-details">
@@ -657,7 +676,8 @@ async function renderAdminContent(section) {
         });
         try {
           const rows = await api(`/api/admin/resale/transactions?${params.toString()}`);
-          document.getElementById("adminResaleTransactionRows").innerHTML = rows.map(transaction => `<tr><td>${escapeHtml(transaction.id)}</td><td><strong>${escapeHtml(transaction.movieTitle)}</strong><small class="table-subtext">${escapeHtml(transaction.cinemaName)} · ${escapeHtml(ShowtimeDateTime.formatShowtimeDateTime(transaction.showDate, transaction.showTime, state.language) || t("invalidShowtimeData"))} · ${escapeHtml(transaction.seatLabel)}</small></td><td>${escapeHtml(transaction.sellerName || "Unknown")}<small class="table-subtext">${escapeHtml(transaction.sellerEmail || "")}</small><small class="table-subtext">Buyer: ${escapeHtml(transaction.buyerName || "Unknown")} · ${escapeHtml(transaction.buyerEmail || "")}</small></td><td>$${Number(transaction.amount).toFixed(2)}</td><td>$${Number(transaction.commission).toFixed(2)}</td><td>$${Number(transaction.sellerPayout).toFixed(2)}</td><td><span class="status-tag">${escapeHtml(resaleText(transaction.status))}</span>${transaction.rejectionReason ? `<small class="table-subtext">${escapeHtml(transaction.rejectionReason)}</small>` : ""}</td><td>${new Date(transaction.createdAt).toLocaleString()}</td></tr>`).join("") || `<tr><td colspan="8" class="admin-empty">No transactions match.</td></tr>`;
+          const visibleRows = rows.filter(transaction => transaction.status !== "pending_payment");
+          document.getElementById("adminResaleTransactionRows").innerHTML = visibleRows.map(transaction => `<tr><td>${escapeHtml(transaction.id)}</td><td><strong>${escapeHtml(transaction.movieTitle)}</strong><small class="table-subtext">${escapeHtml(transaction.cinemaName)} · ${escapeHtml(ShowtimeDateTime.formatShowtimeDateTime(transaction.showDate, transaction.showTime, state.language) || t("invalidShowtimeData"))} · ${escapeHtml(transaction.seatLabel)}</small></td><td>${escapeHtml(transaction.sellerName || "Unknown")}<small class="table-subtext">${escapeHtml(transaction.sellerEmail || "")}</small><small class="table-subtext">Buyer: ${escapeHtml(transaction.buyerName || "Unknown")} · ${escapeHtml(transaction.buyerEmail || "")}</small></td><td>$${Number(transaction.amount).toFixed(2)}</td><td>$${Number(transaction.commission).toFixed(2)}</td><td>$${Number(transaction.sellerPayout).toFixed(2)}</td><td><span class="status-tag">${escapeHtml(resaleText(transaction.status))}</span>${transaction.rejectionReason ? `<small class="table-subtext">${escapeHtml(transaction.rejectionReason)}</small>` : ""}</td><td>${new Date(transaction.createdAt).toLocaleString()}</td></tr>`).join("") || `<tr><td colspan="8" class="admin-empty">No transactions match.</td></tr>`;
         } catch (error) {
           document.getElementById("adminResaleTransactionRows").innerHTML = `<tr><td colspan="8" class="admin-empty">${escapeHtml(error.message)}</td></tr>`;
         }
@@ -1001,7 +1021,7 @@ async function openAdminMovieModal(movie = null) {
       <div class="form-field" style="grid-column:1/-1"><label>Poster URL</label><input id="adminMoviePoster" value="${escapeHtml(movie?.poster || "")}" placeholder="https://..."></div>
       <div class="form-field" style="grid-column:1/-1"><label>Backdrop URL</label><input id="adminMovieBackdrop" value="${escapeHtml(movie?.backdrop || "")}" placeholder="https://..."></div>
       <div class="form-field" style="grid-column:1/-1"><label>Description</label><textarea id="adminMovieDescription" class="form-control" style="width:100%">${escapeHtml(movie?.description || "")}</textarea></div>
-      <div class="form-field" style="grid-column:1/-1"><label for="adminMovieQr">Movie payment QR image</label><input id="adminMovieQr" type="file" accept="image/png,image/jpeg,image/webp"><small class="table-subtext">Optional. Customers will see this QR during checkout for this movie.</small>${currentQrUrl ? `<img id="adminMovieQrCurrent" src="${escapeHtml(currentQrUrl)}" alt="${escapeHtml(movie?.title || "Movie")} payment QR code" style="display:block;max-width:220px;max-height:220px;object-fit:contain;margin-top:12px">` : ""}<div id="adminMovieQrPreview"></div></div>
+      <div class="form-field" style="grid-column:1/-1"><label for="adminMovieQr">Movie payment QR image</label><input id="adminMovieQr" type="file" accept="image/png,image/jpeg,image/webp"><small class="table-subtext">Optional per-movie override. Leave empty to automatically use the configured cinema QR.</small>${currentQrUrl ? `<img id="adminMovieQrCurrent" src="${escapeHtml(currentQrUrl)}" alt="${escapeHtml(movie?.title || "Movie")} payment QR code" style="display:block;max-width:220px;max-height:220px;object-fit:contain;margin-top:12px">` : ""}<div id="adminMovieQrPreview"></div></div>
     </div>
     <button class="button primary full" id="saveAdminMovie">${movie ? "Save Changes" : "Add Movie"}</button>`);
   const qrInput = document.getElementById("adminMovieQr");

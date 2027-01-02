@@ -29,7 +29,12 @@
       phone: "+855 12 345 678",
       hours: "Daily, 9:00 AM–10:00 PM",
       copyright: "© 2026 Mythic Cinema · School project",
-      social: { facebook: "", instagram: "", telegram: "", youtube: "" }
+      social: {
+        facebook: "https://www.facebook.com/",
+        instagram: "https://www.instagram.com/accounts/login/?hl=en",
+        telegram: "https://web.telegram.org/a/",
+        youtube: "https://www.youtube.com/"
+      }
     }
   };
 
@@ -159,7 +164,8 @@
     const seatPrices = seats.map(seat => {
       const category = /^[AB]/i.test(String(seat)) ? "VIP" : "Standard";
       const configuredBase = category === "VIP" ? normalized.pricing.vip : normalized.pricing.standard;
-      const base = configuredBase;
+      const showtimePrice = Number(show?.price);
+      const base = Number.isFinite(showtimePrice) && showtimePrice > 0 ? showtimePrice : configuredBase;
       const day = new Date(`${show.date}T00:00:00`).getDay();
       const weekendPremium = day === 0 || day === 6 ? base * (normalized.pricing.weekendMultiplier - 1) : 0;
       const specialPremium = show.time >= normalized.pricing.specialAfter ? normalized.pricing.specialSurcharge : 0;

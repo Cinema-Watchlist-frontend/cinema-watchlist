@@ -138,9 +138,12 @@ async function showtimesRoute() {
     const selectedShowtimes = upcoming.filter(show => show.date === selectedDate);
     const showtimeRows = selectedShowtimes.map(show => {
       const startingPrice = window.CinemaSiteSettings.calculateTicketPrice(["C5"], show, state.siteSettings).total;
-      const dateTime = ShowtimeDateTime.formatShowtimeDateTime(show.date, show.time, state.language);
+      const dateParts = ShowtimeDateTime.formatShowtimeDateParts(show.date, show.time, state.language);
       const branchName = (show.cinema?.name || "Unknown branch").replace(/^[A-Z]{2}\s*\d+\s*[–—-]\s*/, "");
-      return `<div class="showtime-row"><div><strong>${escapeHtml(show.movie?.title || "Unknown movie")}</strong><span>${escapeHtml(show.cinema?.id || show.cinemaId)} — ${escapeHtml(branchName)} · ${escapeHtml(show.cinema?.location || "")} · ${escapeHtml(show.format)}</span></div><strong class="time">${escapeHtml(dateTime)}</strong><strong>From $${startingPrice.toFixed(2)}</strong><a class="button primary" href="#/booking/${encodeURIComponent(show.id)}" ${state.siteSettings.bookingEnabled ? "" : "aria-disabled=\"true\""}>${state.siteSettings.bookingEnabled ? "Select seats" : "Bookings paused"}</a></div>`;
+      const timeBlock = dateParts
+        ? `<div class="showtime-time-block"><div class="showtime-date-badge"><span>${escapeHtml(dateParts.weekday)}</span><strong>${escapeHtml(dateParts.day)}</strong><small>${escapeHtml(dateParts.month)} ${escapeHtml(dateParts.year)}</small></div><strong class="showtime-time-value">${escapeHtml(dateParts.time)}</strong></div>`
+        : `<strong class="time">${escapeHtml(t("invalidShowtimeData"))}</strong>`;
+      return `<div class="showtime-row"><div><strong>${escapeHtml(show.movie?.title || "Unknown movie")}</strong><span>${escapeHtml(show.cinema?.id || show.cinemaId)} — ${escapeHtml(branchName)} · ${escapeHtml(show.cinema?.location || "")} · ${escapeHtml(show.format)}</span></div>${timeBlock}<strong>From $${startingPrice.toFixed(2)}</strong><a class="button primary" href="#/booking/${encodeURIComponent(show.id)}" ${state.siteSettings.bookingEnabled ? "" : "aria-disabled=\"true\""}>${state.siteSettings.bookingEnabled ? "Select seats" : "Bookings paused"}</a></div>`;
     }).join("");
     const visiblePendingMovies = pendingMovies.filter(movie => !movieId || String(movie.id) === movieId);
     const pendingMarkup = visiblePendingMovies.length ? `<section class="showtime-pending-section" aria-labelledby="showtimePendingHeading">

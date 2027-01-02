@@ -61,8 +61,28 @@ function renderTicketLookup(ticket, message) {
 async function ticketRoute(code) {
   if (window.CinemaAPI.demoMode) {
     refreshDemoBookings();
-    const booking = state.bookings.find(item => item.code === code &&
+    let booking = state.bookings.find(item => item.code === code &&
       ["Ticket Issued", "Ticket Used"].includes(item.status));
+    if (!booking && state.user && window.ResaleDemoService) {
+      try {
+        const transaction = window.ResaleDemoService.getTransactions(state.user, "buyer", getDemoResaleContext())
+          .find(item => item.status === "completed" && item.ticketId === code);
+        if (transaction) {
+          booking = {
+            code: transaction.ticketId,
+            movieId: transaction.movieId,
+            cinemaId: transaction.cinemaId,
+            date: transaction.showDate,
+            time: transaction.showTime,
+            seats: [transaction.seatLabel],
+            status: "Ticket Issued",
+            customerName: state.user.name
+          };
+        }
+      } catch (error) {
+        console.error(error);
+      }
+    }
     if (!booking) {
       app.innerHTML = `<div class="page"><div class="empty-state"><h3>Ticket not found</h3><p>This demo ticket is not saved in this browser.</p><a class="button primary" href="#/profile">Go to profile</a></div></div>`;
       return;
@@ -159,7 +179,11 @@ async function paymentRoute(bookingCode) {
   let paymentConfig;
   try {
     paymentConfig = await api(`/api/payment-config/${encodeURIComponent(booking.movieId)}`);
-    paymentConfig.qrImage = window.PaymentQr.imageForAmount(booking.total) || paymentConfig.qrImage;
+    const seededMovieIds = new Set((window.CinemaDemoData?.movies || []).map(item => Number(item.id)));
+    const isSeededMovie = window.CinemaAPI.demoMode && seededMovieIds.has(Number(booking.movieId));
+    if (isSeededMovie && paymentConfig.qrSource !== "movie") {
+      paymentConfig.qrImage = window.PaymentQr.imageForAmount(booking.total) || paymentConfig.qrImage;
+    }
   } catch (error) {
     toast(error.message, "error");
     paymentConfig = { qrImage: "", instructions: "" };

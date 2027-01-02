@@ -14,6 +14,22 @@ async function resaleRoute(mode = "marketplace") {
     const user = state.user;
     const service = window.ResaleDemoService;
     const context = demoContext();
+    const availabilityMatch = /^\/api\/bookings\/availability\/(\d+)$/.exec(path);
+    if (availabilityMatch && method === "GET") {
+      const showtimeId = Number(availabilityMatch[1]);
+      const seededShowtimeIds = new Set((window.CinemaDemoData?.showtimes || []).map(show => Number(show.id)));
+      const booked = new Set(seededShowtimeIds.has(showtimeId) ? [
+        "A2","A3","A8","B4","B7","B9","C2","C3","C7","D5","D9","E1","E5","E10",
+        "F8","G1","G2","G6","H6","H9"
+      ] : []);
+      state.bookings.forEach(booking => {
+        if (booking.showtimeId === showtimeId &&
+          !["Payment Rejected", "Booking Expired", "cancelled"].includes(booking.status)) {
+          booking.seats.forEach(seat => booked.add(seat));
+        }
+      });
+      return { booked: [...booked], reserved: [] };
+    }
     if (path.startsWith("/api/resale/listings?") && method === "GET") {
       const filters = Object.fromEntries(new URLSearchParams(path.split("?")[1]));
       return service.getListings(filters, context);
@@ -94,6 +110,56 @@ async function resaleRoute(mode = "marketplace") {
       return localRequest(path, options);
     }
   };
+  const renderResaleSeatMap = async (containerId, showtimeId, targetSeat) => {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    const target = String(targetSeat || "").trim().toUpperCase();
+    container.innerHTML = `<p class="table-subtext">Loading seat map...</p>`;
+    let availability = null;
+    let availabilityError = false;
+    try {
+      if (!showtimeId) throw new Error("Showtime unavailable");
+      const availabilityPath = `/api/bookings/availability/${encodeURIComponent(showtimeId)}`;
+      availability = backendFallback
+        ? await localRequest(availabilityPath)
+        : await api(availabilityPath);
+    } catch (error) {
+      console.error("Unable to load live seat availability:", error);
+      availability = null;
+      availabilityError = true;
+    }
+    if (availability && Array.isArray(availability.seats) && availability.seats.length === 0) availabilityError = true;
+    if (!availability) availabilityError = true;
+    if (availabilityError) {
+      const fallbackRows = "ABCDEFGHIJ".split("").map(row =>
+        `<div class="seat-row"><span class="seat-row-label">${row}</span>${Array.from({ length: 10 }, (_, index) => {
+          const number = `${row}${index + 1}`;
+          const isTarget = number === target;
+          return `<button type="button" class="seat ${isTarget ? "selected" : ""}" disabled aria-label="${number}${isTarget ? ", your assigned seat" : ""}">${index + 1}</button>`;
+        }).join("")}</div>`
+      ).join("");
+      container.innerHTML = `${fallbackRows}<div class="seat-legend"><span><i class="legend-dot"></i>Availability unavailable</span><span><i class="legend-dot selected"></i>Your seat</span><span><i class="legend-dot booked"></i>Booked</span></div><p class="resale-seat-error" role="alert">Live seat availability could not be loaded. Real bookings are not shown, so this map cannot be used to confirm availability.</p>`;
+      return;
+    }
+    const sourceSeats = availability?.seats?.length ? availability.seats : null;
+    const rows = sourceSeats
+      ? [...new Set(sourceSeats.map(seat => String(seat.number || "").charAt(0)))].sort()
+      : "ABCDEFGHIJ".split("");
+    const booked = new Set([...(availability?.booked || []), ...(availability?.reserved || [])]);
+    const seatMarkup = rows.map(row => {
+      const rowSeats = sourceSeats
+        ? sourceSeats.filter(seat => String(seat.number || "").charAt(0) === row)
+        : Array.from({ length: 10 }, (_, index) => ({ number: `${row}${index + 1}`, available: true }));
+      return `<div class="seat-row"><span class="seat-row-label">${escapeHtml(row)}</span>${rowSeats.map(seat => {
+        const number = String(seat.number || "").toUpperCase();
+        const isTarget = number === target;
+        const status = isTarget ? "selected" : seat.available === false || booked.has(number) ? "booked" : "available";
+        return `<button type="button" class="seat ${status}" disabled aria-label="${escapeHtml(number)}${isTarget ? ", your assigned seat" : ""}">${escapeHtml(number.slice(1))}</button>`;
+      }).join("")}</div>`;
+    }).join("");
+    container.innerHTML = `${seatMarkup}<div class="seat-legend"><span><i class="legend-dot"></i>Available</span><span><i class="legend-dot selected"></i>Your seat</span><span><i class="legend-dot booked"></i>Booked</span></div>`;
+  };
+
   const openResalePayment = async transaction => {
     let paymentConfig;
     try {
@@ -102,6 +168,11 @@ async function resaleRoute(mode = "marketplace") {
       toast(error.message, "error");
       return;
     }
+    const rawQrImage = String(paymentConfig.qrImage || "").trim();
+    const baseUrl = String(window.CinemaAPI.baseUrl || "").replace(/\/$/, "");
+    paymentConfig.qrImage = rawQrImage && !/^(?:data:|blob:|https?:\/\/|assets\/)/i.test(rawQrImage) && baseUrl
+      ? `${baseUrl}/${rawQrImage.replace(/^\/+/, "")}`
+      : rawQrImage;
     const transactionId = transaction.transactionId || transaction.id;
     openModal(`<div class="resale-payment-modal">
       <div class="eyebrow">Resale purchase request</div>
@@ -110,6 +181,7 @@ async function resaleRoute(mode = "marketplace") {
       <div class="resale-calculation"><span>${escapeHtml(resaleText("resalePrice"))}</span><strong>$${Number(transaction.amount || transaction.resalePrice).toFixed(2)}</strong><span>${escapeHtml(resaleText("sellerPayout"))}</span><strong>$${Number(transaction.sellerPayout).toFixed(2)}</strong></div>
       <p class="table-subtext">${escapeHtml(resaleText("simulatedPayment"))}</p>
       <div class="payment-qr">${paymentConfig.qrImage ? `<button id="resalePaymentQr" class="payment-qr-zoom" type="button" aria-label="${escapeHtml(t("scanToPay"))}"><img src="${escapeHtml(paymentConfig.qrImage)}" alt="Cinema payment QR code"></button>` : `<div class="empty-state"><h3>${escapeHtml(t("noQrConfigured"))}</h3></div>`}</div>
+      <div class="resale-seat-preview"><h3>Your assigned seat</h3><div id="resalePaymentSeatMap" class="seat-layout"></div></div>
       <ol class="payment-instructions"><li>${escapeHtml(t("scanToPay"))}</li><li>Pay exactly <strong>$${Number(transaction.amount || transaction.resalePrice).toFixed(2)}</strong> using the cinema/admin QR.</li><li>${escapeHtml(t("uploadPaymentReceipt"))}.</li></ol>
       <div class="form-field"><label for="resalePaymentReceipt">${escapeHtml(t("uploadPaymentReceipt"))}</label><input id="resalePaymentReceipt" type="file" accept="image/png,image/jpeg,image/webp"></div>
       <div id="resalePaymentPreview" class="payment-preview"></div>
@@ -121,6 +193,7 @@ async function resaleRoute(mode = "marketplace") {
     const submit = document.getElementById("submitResalePayment");
     let selectedFile = null;
     let previewUrl = "";
+    renderResaleSeatMap("resalePaymentSeatMap", transaction.showtimeId, transaction.seatLabel);
     document.getElementById("resalePaymentQr")?.addEventListener("click", () => {
       openModal(`<img class="payment-lightbox-image" src="${escapeHtml(paymentConfig.qrImage)}" alt="Cinema payment QR code">`);
     });
@@ -402,7 +475,63 @@ async function resaleRoute(mode = "marketplace") {
       const listing = await request(`/api/resale/listings/${encodeURIComponent(listingId)}`);
       const cents = Math.round(Number(listing.resalePrice) * 100);
       const commission = Math.round(cents * 5 / 100);
-      openModal(`<div class="resale-detail-modal"><img src="${escapeHtml(listing.poster || "assets/images/movies/movie-placeholder.svg")}" alt="${escapeHtml(listing.movieTitle)} poster" onerror="this.src='assets/images/movies/movie-placeholder.svg'"><div><div class="eyebrow">${escapeHtml(resaleText("details"))} · ${escapeHtml(resaleText(listing.status))}</div><h2>${escapeHtml(listing.movieTitle)}</h2><p><strong>${escapeHtml(resaleText("cinema"))}:</strong> ${escapeHtml(listing.cinemaName)} (${escapeHtml(listing.cinemaId)})</p><p><strong>${escapeHtml(resaleText("showtime"))}:</strong> ${escapeHtml(ShowtimeDateTime.formatShowtimeDateTime(listing.showDate, listing.showTime, state.language) || t("invalidShowtimeData"))}</p><p><strong>${escapeHtml(resaleText("seat"))}:</strong> ${escapeHtml(listing.seatLabel)}</p><p><strong>${escapeHtml(resaleText("originalPrice"))}:</strong> $${Number(listing.originalPrice).toFixed(2)}</p><p><strong>${escapeHtml(resaleText("resalePrice"))}:</strong> $${Number(listing.resalePrice).toFixed(2)}</p><p><strong>${escapeHtml(resaleText("seller"))}:</strong> ${escapeHtml(listing.sellerName || "Cinema-goer")}</p><div class="resale-calculation"><span>${escapeHtml(resaleText("cinemaCommission"))} (5%): $${(commission / 100).toFixed(2)}</span><span>${escapeHtml(resaleText("sellerPayout"))} (95%): $${((cents - commission) / 100).toFixed(2)}</span></div><p class="table-subtext">${escapeHtml(resaleText("simulatedPayment"))}</p>${listing.status === "available" && String(listing.sellerId) !== String(state.user?.id) ? `<button class="button primary full" id="startResalePurchase">${escapeHtml(resaleText("buyTicket"))}</button>` : listing.status === "available" ? `<span class="status-tag">${escapeHtml(resaleText("yourListings"))}</span>` : `<span class="status-tag">${escapeHtml(resaleText(listing.status))}</span>`}</div></div>`);
+      const resolvedShowtimeId = Number(listing.showtimeId) || state.adminShowtimes.find(show =>
+        String(show.movieId) === String(listing.movieId) &&
+        String(show.cinemaId) === String(listing.cinemaId) &&
+        String(show.date) === String(listing.showDate) &&
+        String(show.time) === String(listing.showTime)
+      )?.id;
+      const isAvailable = listing.status === "available";
+      const isOwnListing = String(listing.sellerId) === String(state.user?.id);
+      const action = isAvailable && !isOwnListing
+        ? `<button class="button primary resale-detail-action" id="startResalePurchase">${escapeHtml(resaleText("buyTicket"))}<span aria-hidden="true">→</span></button>`
+        : isAvailable
+          ? `<span class="status-tag resale-detail-status">${escapeHtml(resaleText("yourListings"))}</span>`
+          : `<span class="status-tag resale-detail-status">${escapeHtml(resaleText(listing.status))}</span>`;
+      openModal(`<div class="resale-detail-modal">
+        <section class="resale-detail-hero">
+          <img src="${escapeHtml(listing.poster || "assets/images/movies/movie-placeholder.svg")}" alt="${escapeHtml(listing.movieTitle)} poster" onerror="this.src='assets/images/movies/movie-placeholder.svg'">
+          <div class="resale-detail-hero-shade"></div>
+          <div class="resale-detail-hero-copy">
+            <span class="resale-detail-kicker">${escapeHtml(resaleText("details"))} · ${escapeHtml(resaleText(listing.status))}</span>
+            <h2>${escapeHtml(listing.movieTitle)}</h2>
+            <span class="resale-detail-seat-chip">${escapeHtml(resaleText("seat"))} ${escapeHtml(listing.seatLabel)}</span>
+          </div>
+        </section>
+        <section class="resale-detail-content">
+          <header class="resale-detail-heading">
+            <span class="resale-detail-kicker">Ticket resale</span>
+            <h2>Review your ticket</h2>
+            <p>Check the movie, showtime, seat, and final price before sending your purchase request.</p>
+          </header>
+          <div class="resale-detail-facts">
+            <div><span>${escapeHtml(resaleText("cinema"))}</span><strong>${escapeHtml(listing.cinemaName)} (${escapeHtml(listing.cinemaId)})</strong></div>
+            <div><span>${escapeHtml(resaleText("showtime"))}</span><strong>${escapeHtml(ShowtimeDateTime.formatShowtimeDateTime(listing.showDate, listing.showTime, state.language) || t("invalidShowtimeData"))}</strong></div>
+            <div><span>${escapeHtml(resaleText("seat"))}</span><strong>${escapeHtml(listing.seatLabel)}</strong></div>
+            <div><span>${escapeHtml(resaleText("seller"))}</span><strong>${escapeHtml(listing.sellerName || "Cinema-goer")}</strong></div>
+          </div>
+          <div class="resale-detail-price-card">
+            <div class="resale-detail-price-top">
+              <div><span>Resale price</span><strong>$${Number(listing.resalePrice).toFixed(2)}</strong></div>
+              <span class="resale-detail-original">Originally $${Number(listing.originalPrice).toFixed(2)}</span>
+            </div>
+            <div class="resale-detail-split">
+              <span>${escapeHtml(resaleText("cinemaCommission"))} (5%) <strong>$${(commission / 100).toFixed(2)}</strong></span>
+              <span>${escapeHtml(resaleText("sellerPayout"))} (95%) <strong>$${((cents - commission) / 100).toFixed(2)}</strong></span>
+            </div>
+          </div>
+          <div class="resale-seat-preview">
+            <div class="resale-seat-preview-head"><div><span>Seat location</span><h3>Your assigned seat</h3></div><strong>${escapeHtml(listing.seatLabel)}</strong></div>
+            <div id="resaleDetailsSeatMap" class="seat-layout"></div>
+          </div>
+          <p class="resale-detail-demo-note">${escapeHtml(resaleText("simulatedPayment"))}</p>
+          <footer class="resale-detail-footer">
+            <div><span>Secure purchase flow</span><small>Review payment details after your request.</small></div>
+            ${action}
+          </footer>
+        </section>
+      </div>`);
+      renderResaleSeatMap("resaleDetailsSeatMap", resolvedShowtimeId, listing.seatLabel);
       document.getElementById("startResalePurchase")?.addEventListener("click", async () => {
         if (!(await requireAuth())) return;
         const button = document.getElementById("startResalePurchase");

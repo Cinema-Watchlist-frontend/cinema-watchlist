@@ -56,9 +56,12 @@ async function detailsRoute(id) {
     warning.classList.toggle("hidden", !invalidCount);
     const shows = upcoming.filter(show => show.date === selectedDate);
     document.getElementById("movieShowtimeList").innerHTML = shows.length ? shows.map(show => {
-      const dateTime = ShowtimeDateTime.formatShowtimeDateTime(show.date, show.time, state.language);
+      const dateParts = ShowtimeDateTime.formatShowtimeDateParts(show.date, show.time, state.language);
       const branchName = show.cinema.name.replace(/^[A-Z]{2}\s*\d+\s*[–—-]\s*/, "");
-      return `<div class="showtime-row"><div><strong>${escapeHtml(show.cinema.id || show.cinemaId)} — ${escapeHtml(branchName)}</strong><span>${escapeHtml(show.cinema.location)} · ${escapeHtml(show.format)}</span></div><strong class="time">${escapeHtml(dateTime)}</strong><strong>$${Number(show.price).toFixed(2)}</strong><a class="button primary" href="#/booking/${encodeURIComponent(show.id)}">Book</a></div>`;
+      const timeBlock = dateParts
+        ? `<div class="showtime-time-block"><div class="showtime-date-badge"><span>${escapeHtml(dateParts.weekday)}</span><strong>${escapeHtml(dateParts.day)}</strong><small>${escapeHtml(dateParts.month)} ${escapeHtml(dateParts.year)}</small></div><strong class="showtime-time-value">${escapeHtml(dateParts.time)}</strong></div>`
+        : `<strong class="time">${escapeHtml(t("invalidShowtimeData"))}</strong>`;
+      return `<div class="showtime-row"><div><strong>${escapeHtml(show.cinema.id || show.cinemaId)} — ${escapeHtml(branchName)}</strong><span>${escapeHtml(show.cinema.location)} · ${escapeHtml(show.format)}</span></div>${timeBlock}<strong>$${Number(show.price).toFixed(2)}</strong><a class="button primary" href="#/booking/${encodeURIComponent(show.id)}">Book</a></div>`;
     }).join("") : `<div class="empty-state"><h3>${escapeHtml(t("noUpcomingShowtimes"))}</h3><p>${escapeHtml(t("noShowtimesForSelectedDate"))}</p></div>`;
   }
   renderMovieShowtimes();
